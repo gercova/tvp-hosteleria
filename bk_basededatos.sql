@@ -1,0 +1,1218 @@
+-- --------------------------------------------------------
+-- Host:                         127.0.0.1
+-- Versión del servidor:         8.4.3 - MySQL Community Server - GPL
+-- SO del servidor:              Win64
+-- HeidiSQL Versión:             12.8.0.6908
+-- --------------------------------------------------------
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+
+-- Volcando estructura de base de datos para tpv_hosteleria
+CREATE DATABASE IF NOT EXISTS `tpv_hosteleria` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `tpv_hosteleria`;
+
+-- Volcando estructura para tabla tpv_hosteleria.backups
+CREATE TABLE IF NOT EXISTS `backups` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint unsigned DEFAULT NULL,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `archivo` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tamano` bigint unsigned NOT NULL DEFAULT '0',
+  `tipo` enum('manual','automatico') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'manual',
+  `observaciones` text COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `backups_user_id_foreign` (`user_id`),
+  CONSTRAINT `backups_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.backups: ~10 rows (aproximadamente)
+DELETE FROM `backups`;
+INSERT INTO `backups` (`id`, `user_id`, `nombre`, `archivo`, `tamano`, `tipo`, `observaciones`, `created_at`, `updated_at`) VALUES
+	(1, 1, 'Backup 31/05/2026 04:15', 'tpv_backup_20260531_041500.sql', 4989782, 'automatico', 'Backup automatico diario programado', '2026-05-31 09:15:00', '2026-05-31 09:15:00'),
+	(2, 1, 'Backup 30/05/2026 14:37', 'tpv_backup_20260530_143700.sql', 2528434, 'manual', 'Backup manual antes de cambios', '2026-05-30 19:37:00', '2026-05-30 19:37:00'),
+	(3, 1, 'Backup 29/05/2026 14:24', 'tpv_backup_20260529_142400.sql', 4525927, 'manual', 'Backup manual antes de cambios', '2026-05-29 19:24:00', '2026-05-29 19:24:00'),
+	(4, 1, 'Backup 28/05/2026 21:42', 'tpv_backup_20260528_214200.sql', 1893781, 'automatico', 'Backup automatico diario programado', '2026-05-29 02:42:00', '2026-05-29 02:42:00'),
+	(5, 1, 'Backup 27/05/2026 13:17', 'tpv_backup_20260527_131700.sql', 3052286, 'manual', 'Backup manual antes de cambios', '2026-05-27 18:17:00', '2026-05-27 18:17:00'),
+	(6, 1, 'Backup 26/05/2026 12:29', 'tpv_backup_20260526_122900.sql', 3404623, 'manual', 'Backup manual antes de cambios', '2026-05-26 17:29:00', '2026-05-26 17:29:00'),
+	(7, 1, 'Backup 25/05/2026 05:33', 'tpv_backup_20260525_053300.sql', 1584695, 'automatico', 'Backup automatico diario programado', '2026-05-25 10:33:00', '2026-05-25 10:33:00'),
+	(8, 1, 'Backup 24/05/2026 16:31', 'tpv_backup_20260524_163100.sql', 696824, 'manual', 'Backup manual antes de cambios', '2026-05-24 21:31:00', '2026-05-24 21:31:00'),
+	(9, 1, 'Backup 23/05/2026 19:38', 'tpv_backup_20260523_193800.sql', 4631413, 'manual', 'Backup manual antes de cambios', '2026-05-24 00:38:00', '2026-05-24 00:38:00'),
+	(10, 1, 'Backup 22/05/2026 10:49', 'tpv_backup_20260522_104900.sql', 2483008, 'automatico', 'Backup automatico diario programado', '2026-05-22 15:49:00', '2026-05-22 15:49:00');
+
+-- Volcando estructura para tabla tpv_hosteleria.cache
+CREATE TABLE IF NOT EXISTS `cache` (
+  `key` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `expiration` int NOT NULL,
+  PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.cache: ~0 rows (aproximadamente)
+DELETE FROM `cache`;
+
+-- Volcando estructura para tabla tpv_hosteleria.cache_locks
+CREATE TABLE IF NOT EXISTS `cache_locks` (
+  `key` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `owner` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `expiration` int NOT NULL,
+  PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.cache_locks: ~0 rows (aproximadamente)
+DELETE FROM `cache_locks`;
+
+-- Volcando estructura para tabla tpv_hosteleria.cajas
+CREATE TABLE IF NOT EXISTS `cajas` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint unsigned NOT NULL,
+  `apertura` datetime NOT NULL,
+  `cierre` datetime DEFAULT NULL,
+  `saldo_inicial` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `saldo_final` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `total_ventas` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `total_efectivo` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `total_tarjeta` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `total_otros` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `diferencia` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `observaciones` text COLLATE utf8mb4_unicode_ci,
+  `estado` enum('abierta','cerrada') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'abierta',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `cajas_user_id_foreign` (`user_id`),
+  CONSTRAINT `cajas_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.cajas: ~10 rows (aproximadamente)
+DELETE FROM `cajas`;
+INSERT INTO `cajas` (`id`, `user_id`, `apertura`, `cierre`, `saldo_inicial`, `saldo_final`, `total_ventas`, `total_efectivo`, `total_tarjeta`, `total_otros`, `diferencia`, `observaciones`, `estado`, `created_at`, `updated_at`) VALUES
+	(1, 3, '2026-05-22 09:00:00', '2026-05-22 23:30:00', 100.00, 638.00, 1657.00, 533.00, 1124.00, 0.00, 5.00, 'Cierre del dia 22/05/2026', 'cerrada', '2026-05-22 14:00:00', '2026-05-23 04:30:00'),
+	(2, 1, '2026-05-23 09:00:00', '2026-05-23 23:30:00', 100.00, 906.00, 1227.00, 802.00, 425.00, 0.00, 4.00, 'Cierre del dia 23/05/2026', 'cerrada', '2026-05-23 14:00:00', '2026-05-24 04:30:00'),
+	(3, 3, '2026-05-24 09:00:00', '2026-05-24 23:30:00', 100.00, 636.00, 1091.00, 534.00, 557.00, 0.00, 2.00, 'Cierre del dia 24/05/2026', 'cerrada', '2026-05-24 14:00:00', '2026-05-25 04:30:00'),
+	(4, 1, '2026-05-25 09:00:00', '2026-05-25 23:30:00', 100.00, 795.00, 1802.00, 695.00, 1107.00, 0.00, 0.00, 'Cierre del dia 25/05/2026', 'cerrada', '2026-05-25 14:00:00', '2026-05-26 04:30:00'),
+	(5, 1, '2026-05-26 09:00:00', '2026-05-26 23:30:00', 100.00, 422.00, 1016.00, 326.00, 690.00, 0.00, -4.00, 'Cierre del dia 26/05/2026', 'cerrada', '2026-05-26 14:00:00', '2026-05-27 04:30:00'),
+	(6, 1, '2026-05-27 09:00:00', '2026-05-27 23:30:00', 100.00, 581.00, 1610.00, 479.00, 1131.00, 0.00, 2.00, 'Cierre del dia 27/05/2026', 'cerrada', '2026-05-27 14:00:00', '2026-05-28 04:30:00'),
+	(7, 3, '2026-05-28 09:00:00', '2026-05-28 23:30:00', 100.00, 539.00, 1623.00, 443.00, 1180.00, 0.00, -4.00, 'Cierre del dia 28/05/2026', 'cerrada', '2026-05-28 14:00:00', '2026-05-29 04:30:00'),
+	(8, 1, '2026-05-29 09:00:00', '2026-05-29 23:30:00', 100.00, 999.00, 1919.00, 897.00, 1022.00, 0.00, 2.00, 'Cierre del dia 29/05/2026', 'cerrada', '2026-05-29 14:00:00', '2026-05-30 04:30:00'),
+	(9, 3, '2026-05-30 09:00:00', '2026-05-30 23:30:00', 100.00, 903.00, 1675.00, 801.00, 874.00, 0.00, 2.00, 'Cierre del dia 30/05/2026', 'cerrada', '2026-05-30 14:00:00', '2026-05-31 04:30:00'),
+	(10, 1, '2026-05-31 09:00:00', NULL, 150.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, NULL, 'abierta', '2026-05-31 18:21:36', '2026-05-31 18:21:36');
+
+-- Volcando estructura para tabla tpv_hosteleria.categorias
+CREATE TABLE IF NOT EXISTS `categorias` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descripcion` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `color` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#1e62f5',
+  `icono` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `orden` int NOT NULL DEFAULT '0',
+  `activa` tinyint(1) NOT NULL DEFAULT '1',
+  `tipo` enum('comida','bebida','postre','entrante','otro') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'otro',
+  `enviar_cocina` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.categorias: ~10 rows (aproximadamente)
+DELETE FROM `categorias`;
+INSERT INTO `categorias` (`id`, `nombre`, `descripcion`, `color`, `icono`, `orden`, `activa`, `tipo`, `enviar_cocina`, `created_at`, `updated_at`) VALUES
+	(1, 'Entrantes', NULL, '#10b981', 'salad', 1, 1, 'entrante', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(2, 'Carnes', NULL, '#ef4444', 'beef', 2, 1, 'comida', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(3, 'Pescados', NULL, '#3b82f6', 'fish', 3, 1, 'comida', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(4, 'Pastas', NULL, '#f59e0b', 'wheat', 4, 1, 'comida', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(5, 'Pizzas', NULL, '#dc2626', 'pizza', 5, 1, 'comida', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(6, 'Postres', NULL, '#ec4899', 'cake', 6, 1, 'postre', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(7, 'Refrescos', NULL, '#06b6d4', 'cup', 7, 1, 'bebida', 0, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(8, 'Cervezas', NULL, '#f97316', 'beer', 8, 1, 'bebida', 0, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(9, 'Vinos', NULL, '#7c2d12', 'wine', 9, 1, 'bebida', 0, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(10, 'Cafes', NULL, '#78350f', 'coffee', 10, 1, 'bebida', 0, '2026-05-31 18:21:23', '2026-05-31 18:21:23');
+
+-- Volcando estructura para tabla tpv_hosteleria.clientes
+CREATE TABLE IF NOT EXISTS `clientes` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nif` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `telefono` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direccion` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `localidad` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `codigo_postal` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `notas` text COLLATE utf8mb4_unicode_ci,
+  `descuento` decimal(5,2) NOT NULL DEFAULT '0.00',
+  `activo` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `clientes_telefono_index` (`telefono`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.clientes: ~10 rows (aproximadamente)
+DELETE FROM `clientes`;
+INSERT INTO `clientes` (`id`, `nombre`, `nif`, `telefono`, `email`, `direccion`, `localidad`, `codigo_postal`, `notas`, `descuento`, `activo`, `created_at`, `updated_at`) VALUES
+	(1, 'Juan Perez Garcia', '12345678A', '600111111', 'cliente1@ejemplo.es', 'Calle Ficticia 1, Piso 1°', 'Madrid', '28000', NULL, 5.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(2, 'Maria Garcia Lopez', '23456789B', '600222222', 'cliente2@ejemplo.es', 'Calle Ficticia 2, Piso 4°', 'Madrid', '28001', NULL, 0.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(3, 'Pedro Martinez Ruiz', '34567890C', '600333333', 'cliente3@ejemplo.es', 'Calle Ficticia 3, Piso 2°', 'Madrid', '28002', NULL, 0.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(4, 'Ana Lopez Fernandez', '45678901D', '600444444', 'cliente4@ejemplo.es', 'Calle Ficticia 4, Piso 5°', 'Madrid', '28003', NULL, 5.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(5, 'Luis Sanchez Moreno', '56789012E', '600555555', 'cliente5@ejemplo.es', 'Calle Ficticia 5, Piso 4°', 'Madrid', '28004', NULL, 0.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(6, 'Carmen Rodriguez Diaz', '67890123F', '600666666', 'cliente6@ejemplo.es', 'Calle Ficticia 6, Piso 3°', 'Madrid', '28005', NULL, 0.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(7, 'Jose Fernandez Torres', '78901234G', '600777777', 'cliente7@ejemplo.es', 'Calle Ficticia 7, Piso 3°', 'Madrid', '28006', NULL, 5.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(8, 'Isabel Ruiz Hernandez', '89012345H', '600888888', 'cliente8@ejemplo.es', 'Calle Ficticia 8, Piso 3°', 'Madrid', '28007', NULL, 0.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(9, 'Antonio Vega Martin', '90123456I', '600999999', 'cliente9@ejemplo.es', 'Calle Ficticia 9, Piso 2°', 'Madrid', '28008', NULL, 0.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(10, 'Lucia Diaz Castro', '01234567J', '601010101', 'cliente10@ejemplo.es', 'Calle Ficticia 10, Piso 3°', 'Madrid', '28009', NULL, 5.00, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36');
+
+-- Volcando estructura para tabla tpv_hosteleria.comandas
+CREATE TABLE IF NOT EXISTS `comandas` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `numero` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mesa_id` bigint unsigned DEFAULT NULL,
+  `user_id` bigint unsigned NOT NULL,
+  `cliente_id` bigint unsigned DEFAULT NULL,
+  `caja_id` bigint unsigned DEFAULT NULL,
+  `tipo` enum('mesa','barra','recoger','delivery','telefono') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'mesa',
+  `estado` enum('abierta','enviada','preparando','lista','servida','cobrada','cancelada') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'abierta',
+  `num_comensales` tinyint unsigned NOT NULL DEFAULT '1',
+  `subtotal` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `descuento` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `iva_total` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `servicio` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `total` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `apertura` datetime NOT NULL,
+  `cierre` datetime DEFAULT NULL,
+  `observaciones` text COLLATE utf8mb4_unicode_ci,
+  `metodo_pago` enum('efectivo','tarjeta','transferencia','bizum','mixto','otro') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `pago_efectivo` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `pago_tarjeta` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `cambio` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `comandas_numero_unique` (`numero`),
+  KEY `comandas_mesa_id_foreign` (`mesa_id`),
+  KEY `comandas_user_id_foreign` (`user_id`),
+  KEY `comandas_cliente_id_foreign` (`cliente_id`),
+  KEY `comandas_caja_id_foreign` (`caja_id`),
+  CONSTRAINT `comandas_caja_id_foreign` FOREIGN KEY (`caja_id`) REFERENCES `cajas` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `comandas_cliente_id_foreign` FOREIGN KEY (`cliente_id`) REFERENCES `clientes` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `comandas_mesa_id_foreign` FOREIGN KEY (`mesa_id`) REFERENCES `mesas` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `comandas_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=106 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.comandas: ~105 rows (aproximadamente)
+DELETE FROM `comandas`;
+INSERT INTO `comandas` (`id`, `numero`, `mesa_id`, `user_id`, `cliente_id`, `caja_id`, `tipo`, `estado`, `num_comensales`, `subtotal`, `descuento`, `iva_total`, `servicio`, `total`, `apertura`, `cierre`, `observaciones`, `metodo_pago`, `pago_efectivo`, `pago_tarjeta`, `cambio`, `created_at`, `updated_at`) VALUES
+	(1, '20260525-0001', NULL, 1, NULL, 4, 'barra', 'cobrada', 6, 95.40, 0.00, 9.54, 0.00, 104.94, '2026-05-25 12:14:00', '2026-05-25 12:56:00', NULL, 'tarjeta', 0.00, 104.94, 0.00, '2026-05-25 17:14:00', '2026-05-31 18:21:36'),
+	(2, '20260525-0002', 11, 3, 7, 4, 'mesa', 'cobrada', 3, 136.40, 0.00, 13.64, 0.00, 150.04, '2026-05-25 13:07:00', '2026-05-25 14:07:00', NULL, 'tarjeta', 0.00, 150.04, 0.00, '2026-05-25 18:07:00', '2026-05-31 18:21:36'),
+	(3, '20260525-0003', NULL, 2, NULL, 4, 'barra', 'cobrada', 5, 39.90, 0.00, 3.99, 0.00, 43.89, '2026-05-25 16:45:00', '2026-05-25 18:16:00', NULL, 'tarjeta', 0.00, 43.89, 0.00, '2026-05-25 21:45:00', '2026-05-31 18:21:36'),
+	(4, '20260525-0004', NULL, 1, NULL, 4, 'recoger', 'cobrada', 4, 38.30, 0.00, 3.83, 0.00, 42.13, '2026-05-25 23:39:00', '2026-05-26 01:03:00', NULL, 'efectivo', 45.00, 0.00, 2.87, '2026-05-26 04:39:00', '2026-05-31 18:21:36'),
+	(5, '20260525-0005', 1, 1, NULL, 4, 'mesa', 'cobrada', 5, 98.00, 0.00, 9.80, 0.00, 107.80, '2026-05-25 23:55:00', '2026-05-26 00:26:00', NULL, 'tarjeta', 0.00, 107.80, 0.00, '2026-05-26 04:55:00', '2026-05-31 18:21:36'),
+	(6, '20260525-0006', 8, 2, NULL, 4, 'mesa', 'cobrada', 2, 24.50, 0.00, 2.45, 0.00, 26.95, '2026-05-25 13:48:00', '2026-05-25 15:04:00', NULL, 'tarjeta', 0.00, 26.95, 0.00, '2026-05-25 18:48:00', '2026-05-31 18:21:36'),
+	(7, '20260525-0007', NULL, 1, NULL, 4, 'barra', 'cobrada', 6, 16.90, 0.00, 1.69, 0.00, 18.59, '2026-05-25 22:22:00', '2026-05-25 23:39:00', NULL, 'bizum', 0.00, 18.59, 0.00, '2026-05-26 03:22:00', '2026-05-31 18:21:36'),
+	(8, '20260525-0008', 8, 1, NULL, 4, 'mesa', 'cobrada', 6, 45.00, 0.00, 4.50, 0.00, 49.50, '2026-05-25 14:36:00', '2026-05-25 15:49:00', NULL, 'tarjeta', 0.00, 49.50, 0.00, '2026-05-25 19:36:00', '2026-05-31 18:21:36'),
+	(9, '20260525-0009', NULL, 2, 4, 4, 'barra', 'cobrada', 2, 46.90, 0.00, 4.69, 0.00, 51.59, '2026-05-25 21:00:00', '2026-05-25 22:40:00', NULL, 'mixto', 20.64, 30.95, 0.00, '2026-05-26 02:00:00', '2026-05-31 18:21:36'),
+	(10, '20260525-0010', 15, 4, NULL, 4, 'mesa', 'cobrada', 5, 23.10, 0.00, 2.31, 0.00, 25.41, '2026-05-25 15:41:00', '2026-05-25 16:54:00', NULL, 'mixto', 10.16, 15.25, 0.00, '2026-05-25 20:41:00', '2026-05-31 18:21:36'),
+	(11, '20260525-0011', NULL, 1, 7, 4, 'barra', 'cobrada', 3, 191.50, 0.00, 19.15, 0.00, 210.65, '2026-05-25 21:26:00', '2026-05-25 22:11:00', NULL, 'mixto', 84.26, 126.39, 0.00, '2026-05-26 02:26:00', '2026-05-31 18:21:36'),
+	(12, '20260525-0012', NULL, 3, 8, 4, 'barra', 'cobrada', 4, 46.90, 0.00, 4.69, 0.00, 51.59, '2026-05-25 21:47:00', '2026-05-25 22:26:00', NULL, 'bizum', 0.00, 51.59, 0.00, '2026-05-26 02:47:00', '2026-05-31 18:21:36'),
+	(13, '20260525-0013', NULL, 3, 7, 4, 'barra', 'cobrada', 1, 57.00, 0.00, 5.70, 0.00, 62.70, '2026-05-25 22:47:00', '2026-05-25 23:56:00', NULL, 'tarjeta', 0.00, 62.70, 0.00, '2026-05-26 03:47:00', '2026-05-31 18:21:36'),
+	(14, '20260525-0014', NULL, 1, NULL, 4, 'recoger', 'cobrada', 5, 62.30, 0.00, 6.23, 0.00, 68.53, '2026-05-25 14:18:00', '2026-05-25 15:58:00', NULL, 'tarjeta', 0.00, 68.53, 0.00, '2026-05-25 19:18:00', '2026-05-31 18:21:36'),
+	(15, '20260525-0015', 19, 1, NULL, 4, 'mesa', 'cobrada', 2, 12.00, 0.00, 1.20, 0.00, 13.20, '2026-05-25 22:12:00', '2026-05-25 22:41:00', NULL, 'mixto', 5.28, 7.92, 0.00, '2026-05-26 03:12:00', '2026-05-31 18:21:36'),
+	(16, '20260525-0016', 10, 3, NULL, 4, 'mesa', 'cobrada', 2, 66.00, 0.00, 6.60, 0.00, 72.60, '2026-05-25 21:52:00', '2026-05-25 22:45:00', NULL, 'tarjeta', 0.00, 72.60, 0.00, '2026-05-26 02:52:00', '2026-05-31 18:21:36'),
+	(17, '20260526-0017', 1, 1, 4, 5, 'mesa', 'cobrada', 3, 50.50, 0.00, 5.05, 0.00, 55.55, '2026-05-26 17:56:00', '2026-05-26 18:35:00', NULL, 'tarjeta', 0.00, 55.55, 0.00, '2026-05-26 22:56:00', '2026-05-31 18:21:36'),
+	(18, '20260526-0018', 9, 4, NULL, 5, 'mesa', 'cobrada', 4, 58.30, 0.00, 5.83, 0.00, 64.13, '2026-05-26 16:59:00', '2026-05-26 17:43:00', NULL, 'mixto', 25.65, 38.48, 0.00, '2026-05-26 21:59:00', '2026-05-31 18:21:36'),
+	(19, '20260526-0019', 14, 4, NULL, 5, 'mesa', 'cobrada', 5, 30.90, 0.00, 3.09, 0.00, 33.99, '2026-05-26 16:37:00', '2026-05-26 17:08:00', NULL, 'tarjeta', 0.00, 33.99, 0.00, '2026-05-26 21:37:00', '2026-05-31 18:21:36'),
+	(20, '20260526-0020', 6, 1, NULL, 5, 'mesa', 'cobrada', 4, 78.00, 0.00, 7.80, 0.00, 85.80, '2026-05-26 14:37:00', '2026-05-26 16:14:00', NULL, 'tarjeta', 0.00, 85.80, 0.00, '2026-05-26 19:37:00', '2026-05-31 18:21:36'),
+	(21, '20260526-0021', 10, 3, NULL, 5, 'mesa', 'cobrada', 2, 83.00, 0.00, 8.30, 0.00, 91.30, '2026-05-26 20:07:00', '2026-05-26 20:56:00', NULL, 'bizum', 0.00, 91.30, 0.00, '2026-05-27 01:07:00', '2026-05-31 18:21:36'),
+	(22, '20260526-0022', 1, 4, NULL, 5, 'mesa', 'cobrada', 4, 19.00, 0.00, 1.90, 0.00, 20.90, '2026-05-26 15:18:00', '2026-05-26 16:40:00', NULL, 'mixto', 8.36, 12.54, 0.00, '2026-05-26 20:18:00', '2026-05-31 18:21:36'),
+	(23, '20260526-0023', NULL, 1, NULL, 5, 'recoger', 'cobrada', 1, 145.60, 0.00, 14.56, 0.00, 160.16, '2026-05-26 18:39:00', '2026-05-26 19:56:00', NULL, 'tarjeta', 0.00, 160.16, 0.00, '2026-05-26 23:39:00', '2026-05-31 18:21:36'),
+	(24, '20260526-0024', 17, 4, NULL, 5, 'mesa', 'cobrada', 6, 78.50, 0.00, 7.85, 0.00, 86.35, '2026-05-26 20:28:00', '2026-05-26 21:45:00', NULL, 'efectivo', 90.00, 0.00, 3.65, '2026-05-27 01:28:00', '2026-05-31 18:21:36'),
+	(25, '20260526-0025', 5, 2, NULL, 5, 'mesa', 'cobrada', 4, 85.30, 0.00, 8.53, 0.00, 93.83, '2026-05-26 17:19:00', '2026-05-26 18:03:00', NULL, 'tarjeta', 0.00, 93.83, 0.00, '2026-05-26 22:19:00', '2026-05-31 18:21:36'),
+	(26, '20260526-0026', 8, 4, 9, 5, 'mesa', 'cobrada', 2, 78.40, 0.00, 7.84, 0.00, 86.24, '2026-05-26 11:06:00', '2026-05-26 12:27:00', NULL, 'tarjeta', 0.00, 86.24, 0.00, '2026-05-26 16:06:00', '2026-05-31 18:21:36'),
+	(27, '20260526-0027', 15, 3, 3, 5, 'mesa', 'cobrada', 4, 78.00, 0.00, 7.80, 0.00, 85.80, '2026-05-26 16:37:00', '2026-05-26 17:25:00', NULL, 'bizum', 0.00, 85.80, 0.00, '2026-05-26 21:37:00', '2026-05-31 18:21:36'),
+	(28, '20260526-0028', 7, 4, NULL, 5, 'mesa', 'cobrada', 3, 65.20, 0.00, 6.52, 0.00, 71.72, '2026-05-26 20:26:00', '2026-05-26 22:02:00', NULL, 'tarjeta', 0.00, 71.72, 0.00, '2026-05-27 01:26:00', '2026-05-31 18:21:36'),
+	(29, '20260526-0029', 18, 3, NULL, 5, 'mesa', 'cobrada', 3, 62.00, 0.00, 6.20, 0.00, 68.20, '2026-05-26 19:36:00', '2026-05-26 20:22:00', NULL, 'tarjeta', 0.00, 68.20, 0.00, '2026-05-27 00:36:00', '2026-05-31 18:21:36'),
+	(30, '20260527-0030', 2, 3, 10, 6, 'mesa', 'cobrada', 2, 158.00, 0.00, 15.80, 0.00, 173.80, '2026-05-27 13:47:00', '2026-05-27 14:24:00', NULL, 'tarjeta', 0.00, 173.80, 0.00, '2026-05-27 18:47:00', '2026-05-31 18:21:36'),
+	(31, '20260527-0031', 20, 4, NULL, 6, 'mesa', 'cobrada', 1, 16.00, 0.00, 1.60, 0.00, 17.60, '2026-05-27 15:52:00', '2026-05-27 17:26:00', NULL, 'mixto', 7.04, 10.56, 0.00, '2026-05-27 20:52:00', '2026-05-31 18:21:37'),
+	(32, '20260527-0032', NULL, 4, NULL, 6, 'recoger', 'cobrada', 3, 16.40, 0.00, 1.64, 0.00, 18.04, '2026-05-27 20:21:00', '2026-05-27 21:49:00', NULL, 'bizum', 0.00, 18.04, 0.00, '2026-05-28 01:21:00', '2026-05-31 18:21:37'),
+	(33, '20260527-0033', 4, 1, NULL, 6, 'mesa', 'cobrada', 6, 96.10, 0.00, 9.61, 0.00, 105.71, '2026-05-27 20:50:00', '2026-05-27 21:17:00', NULL, 'tarjeta', 0.00, 105.71, 0.00, '2026-05-28 01:50:00', '2026-05-31 18:21:37'),
+	(34, '20260527-0034', 10, 2, NULL, 6, 'mesa', 'cobrada', 3, 86.80, 0.00, 8.68, 0.00, 95.48, '2026-05-27 14:15:00', '2026-05-27 15:27:00', NULL, 'tarjeta', 0.00, 95.48, 0.00, '2026-05-27 19:15:00', '2026-05-31 18:21:37'),
+	(35, '20260527-0035', 3, 4, NULL, 6, 'mesa', 'cobrada', 6, 102.50, 0.00, 10.25, 0.00, 112.75, '2026-05-27 23:55:00', '2026-05-28 01:22:00', NULL, 'mixto', 45.10, 67.65, 0.00, '2026-05-28 04:55:00', '2026-05-31 18:21:37'),
+	(36, '20260527-0036', 9, 1, 1, 6, 'mesa', 'cobrada', 2, 69.00, 0.00, 6.90, 0.00, 75.90, '2026-05-27 15:15:00', '2026-05-27 16:50:00', NULL, 'bizum', 0.00, 75.90, 0.00, '2026-05-27 20:15:00', '2026-05-31 18:21:37'),
+	(37, '20260527-0037', NULL, 2, 2, 6, 'barra', 'cobrada', 3, 68.60, 0.00, 6.86, 0.00, 75.46, '2026-05-27 15:24:00', '2026-05-27 16:39:00', NULL, 'efectivo', 80.00, 0.00, 4.54, '2026-05-27 20:24:00', '2026-05-31 18:21:37'),
+	(38, '20260527-0038', 6, 4, NULL, 6, 'mesa', 'cobrada', 5, 113.00, 0.00, 11.30, 0.00, 124.30, '2026-05-27 17:44:00', '2026-05-27 18:53:00', NULL, 'efectivo', 125.00, 0.00, 0.70, '2026-05-27 22:44:00', '2026-05-31 18:21:37'),
+	(39, '20260527-0039', 12, 3, 4, 6, 'mesa', 'cobrada', 3, 62.00, 0.00, 6.20, 0.00, 68.20, '2026-05-27 22:11:00', '2026-05-27 23:39:00', NULL, 'tarjeta', 0.00, 68.20, 0.00, '2026-05-28 03:11:00', '2026-05-31 18:21:37'),
+	(40, '20260527-0040', NULL, 3, NULL, 6, 'recoger', 'cobrada', 5, 90.50, 0.00, 9.05, 0.00, 99.55, '2026-05-27 21:02:00', '2026-05-27 22:08:00', NULL, 'tarjeta', 0.00, 99.55, 0.00, '2026-05-28 02:02:00', '2026-05-31 18:21:37'),
+	(41, '20260527-0041', 9, 2, NULL, 6, 'mesa', 'cobrada', 6, 54.00, 0.00, 5.40, 0.00, 59.40, '2026-05-27 13:32:00', '2026-05-27 14:57:00', NULL, 'tarjeta', 0.00, 59.40, 0.00, '2026-05-27 18:32:00', '2026-05-31 18:21:37'),
+	(42, '20260527-0042', 3, 4, NULL, 6, 'mesa', 'cobrada', 5, 91.00, 0.00, 9.10, 0.00, 100.10, '2026-05-27 22:15:00', '2026-05-27 22:45:00', NULL, 'tarjeta', 0.00, 100.10, 0.00, '2026-05-28 03:15:00', '2026-05-31 18:21:37'),
+	(43, '20260527-0043', 8, 1, NULL, 6, 'mesa', 'cobrada', 5, 58.40, 0.00, 5.84, 0.00, 64.24, '2026-05-27 13:58:00', '2026-05-27 14:32:00', NULL, 'tarjeta', 0.00, 64.24, 0.00, '2026-05-27 18:58:00', '2026-05-31 18:21:37'),
+	(44, '20260528-0044', 20, 4, NULL, 7, 'mesa', 'cobrada', 5, 15.50, 0.00, 1.55, 0.00, 17.05, '2026-05-28 13:29:00', '2026-05-28 13:56:00', NULL, 'efectivo', 20.00, 0.00, 2.95, '2026-05-28 18:29:00', '2026-05-31 18:21:37'),
+	(45, '20260528-0045', 13, 2, NULL, 7, 'mesa', 'cobrada', 5, 26.50, 0.00, 2.65, 0.00, 29.15, '2026-05-28 20:25:00', '2026-05-28 22:02:00', NULL, 'tarjeta', 0.00, 29.15, 0.00, '2026-05-29 01:25:00', '2026-05-31 18:21:37'),
+	(46, '20260528-0046', 2, 3, NULL, 7, 'mesa', 'cobrada', 4, 114.00, 0.00, 11.40, 0.00, 125.40, '2026-05-28 14:03:00', '2026-05-28 15:22:00', NULL, 'tarjeta', 0.00, 125.40, 0.00, '2026-05-28 19:03:00', '2026-05-31 18:21:37'),
+	(47, '20260528-0047', 3, 1, 3, 7, 'mesa', 'cobrada', 4, 59.80, 0.00, 5.98, 0.00, 65.78, '2026-05-28 15:22:00', '2026-05-28 16:38:00', NULL, 'tarjeta', 0.00, 65.78, 0.00, '2026-05-28 20:22:00', '2026-05-31 18:21:37'),
+	(48, '20260528-0048', NULL, 2, NULL, 7, 'barra', 'cobrada', 1, 47.20, 0.00, 4.72, 0.00, 51.92, '2026-05-28 12:00:00', '2026-05-28 13:13:00', NULL, 'bizum', 0.00, 51.92, 0.00, '2026-05-28 17:00:00', '2026-05-31 18:21:37'),
+	(49, '20260528-0049', 8, 1, NULL, 7, 'mesa', 'cobrada', 3, 7.00, 0.00, 0.70, 0.00, 7.70, '2026-05-28 21:37:00', '2026-05-28 23:01:00', NULL, 'efectivo', 10.00, 0.00, 2.30, '2026-05-29 02:37:00', '2026-05-31 18:21:37'),
+	(50, '20260528-0050', NULL, 1, 3, 7, 'barra', 'cobrada', 1, 75.20, 0.00, 7.52, 0.00, 82.72, '2026-05-28 20:14:00', '2026-05-28 20:41:00', NULL, 'tarjeta', 0.00, 82.72, 0.00, '2026-05-29 01:14:00', '2026-05-31 18:21:37'),
+	(51, '20260528-0051', 4, 3, NULL, 7, 'mesa', 'cobrada', 2, 14.00, 0.00, 1.40, 0.00, 15.40, '2026-05-28 19:47:00', '2026-05-28 20:55:00', NULL, 'tarjeta', 0.00, 15.40, 0.00, '2026-05-29 00:47:00', '2026-05-31 18:21:37'),
+	(52, '20260528-0052', NULL, 1, 10, 7, 'recoger', 'cobrada', 2, 76.50, 0.00, 7.65, 0.00, 84.15, '2026-05-28 23:10:00', '2026-05-29 00:14:00', NULL, 'efectivo', 85.00, 0.00, 0.85, '2026-05-29 04:10:00', '2026-05-31 18:21:37'),
+	(53, '20260528-0053', 7, 4, 5, 7, 'mesa', 'cobrada', 1, 8.00, 0.00, 0.80, 0.00, 8.80, '2026-05-28 13:18:00', '2026-05-28 13:54:00', NULL, 'tarjeta', 0.00, 8.80, 0.00, '2026-05-28 18:18:00', '2026-05-31 18:21:37'),
+	(54, '20260528-0054', 14, 2, NULL, 7, 'mesa', 'cobrada', 5, 47.50, 0.00, 4.75, 0.00, 52.25, '2026-05-28 20:53:00', '2026-05-28 21:35:00', NULL, 'efectivo', 55.00, 0.00, 2.75, '2026-05-29 01:53:00', '2026-05-31 18:21:37'),
+	(55, '20260528-0055', 2, 1, NULL, 7, 'mesa', 'cobrada', 3, 19.80, 0.00, 1.98, 0.00, 21.78, '2026-05-28 15:26:00', '2026-05-28 16:44:00', NULL, 'bizum', 0.00, 21.78, 0.00, '2026-05-28 20:26:00', '2026-05-31 18:21:37'),
+	(56, '20260528-0056', 15, 3, NULL, 7, 'mesa', 'cobrada', 1, 6.10, 0.00, 0.61, 0.00, 6.71, '2026-05-28 13:45:00', '2026-05-28 14:48:00', NULL, 'efectivo', 10.00, 0.00, 3.29, '2026-05-28 18:45:00', '2026-05-31 18:21:37'),
+	(57, '20260528-0057', NULL, 2, NULL, 7, 'barra', 'cobrada', 5, 36.50, 0.00, 3.65, 0.00, 40.15, '2026-05-28 11:40:00', '2026-05-28 12:05:00', NULL, 'efectivo', 45.00, 0.00, 4.85, '2026-05-28 16:40:00', '2026-05-31 18:21:37'),
+	(58, '20260528-0058', 7, 3, NULL, 7, 'mesa', 'cobrada', 5, 29.80, 0.00, 2.98, 0.00, 32.78, '2026-05-28 20:58:00', '2026-05-28 22:23:00', NULL, 'bizum', 0.00, 32.78, 0.00, '2026-05-29 01:58:00', '2026-05-31 18:21:37'),
+	(59, '20260528-0059', 6, 4, NULL, 7, 'mesa', 'cobrada', 6, 99.30, 0.00, 9.93, 0.00, 109.23, '2026-05-28 15:50:00', '2026-05-28 16:25:00', NULL, 'tarjeta', 0.00, 109.23, 0.00, '2026-05-28 20:50:00', '2026-05-31 18:21:37'),
+	(60, '20260528-0060', 20, 4, NULL, 7, 'mesa', 'cobrada', 6, 143.10, 0.00, 14.31, 0.00, 157.41, '2026-05-28 13:55:00', '2026-05-28 15:11:00', NULL, 'tarjeta', 0.00, 157.41, 0.00, '2026-05-28 18:55:00', '2026-05-31 18:21:37'),
+	(61, '20260529-0061', 2, 1, 7, 8, 'mesa', 'cobrada', 3, 26.90, 0.00, 2.69, 0.00, 29.59, '2026-05-29 19:20:00', '2026-05-29 20:05:00', NULL, 'efectivo', 30.00, 0.00, 0.41, '2026-05-30 00:20:00', '2026-05-31 18:21:37'),
+	(62, '20260529-0062', NULL, 2, NULL, 8, 'recoger', 'cobrada', 4, 67.50, 0.00, 6.75, 0.00, 74.25, '2026-05-29 17:54:00', '2026-05-29 18:48:00', NULL, 'tarjeta', 0.00, 74.25, 0.00, '2026-05-29 22:54:00', '2026-05-31 18:21:37'),
+	(63, '20260529-0063', 18, 3, NULL, 8, 'mesa', 'cobrada', 3, 69.00, 0.00, 6.90, 0.00, 75.90, '2026-05-29 12:33:00', '2026-05-29 14:01:00', NULL, 'mixto', 30.36, 45.54, 0.00, '2026-05-29 17:33:00', '2026-05-31 18:21:37'),
+	(64, '20260529-0064', 4, 4, 2, 8, 'mesa', 'cobrada', 5, 61.60, 0.00, 6.16, 0.00, 67.76, '2026-05-29 22:52:00', '2026-05-30 00:31:00', NULL, 'tarjeta', 0.00, 67.76, 0.00, '2026-05-30 03:52:00', '2026-05-31 18:21:37'),
+	(65, '20260529-0065', 17, 4, NULL, 8, 'mesa', 'cobrada', 2, 40.00, 0.00, 4.00, 0.00, 44.00, '2026-05-29 23:29:00', '2026-05-29 23:59:00', NULL, 'efectivo', 45.00, 0.00, 1.00, '2026-05-30 04:29:00', '2026-05-31 18:21:37'),
+	(66, '20260529-0066', 19, 2, NULL, 8, 'mesa', 'cobrada', 4, 148.40, 0.00, 14.84, 0.00, 163.24, '2026-05-29 14:46:00', '2026-05-29 15:12:00', NULL, 'tarjeta', 0.00, 163.24, 0.00, '2026-05-29 19:46:00', '2026-05-31 18:21:37'),
+	(67, '20260529-0067', NULL, 3, 7, 8, 'recoger', 'cobrada', 6, 48.00, 0.00, 4.80, 0.00, 52.80, '2026-05-29 14:10:00', '2026-05-29 15:01:00', NULL, 'mixto', 21.12, 31.68, 0.00, '2026-05-29 19:10:00', '2026-05-31 18:21:37'),
+	(68, '20260529-0068', 3, 3, NULL, 8, 'mesa', 'cobrada', 1, 60.50, 0.00, 6.05, 0.00, 66.55, '2026-05-29 14:47:00', '2026-05-29 16:04:00', NULL, 'mixto', 26.62, 39.93, 0.00, '2026-05-29 19:47:00', '2026-05-31 18:21:37'),
+	(69, '20260529-0069', 11, 4, 1, 8, 'mesa', 'cobrada', 6, 77.40, 0.00, 7.74, 0.00, 85.14, '2026-05-29 14:36:00', '2026-05-29 15:22:00', NULL, 'tarjeta', 0.00, 85.14, 0.00, '2026-05-29 19:36:00', '2026-05-31 18:21:37'),
+	(70, '20260529-0070', 3, 2, 2, 8, 'mesa', 'cobrada', 4, 140.00, 0.00, 14.00, 0.00, 154.00, '2026-05-29 14:04:00', '2026-05-29 15:41:00', NULL, 'efectivo', 155.00, 0.00, 1.00, '2026-05-29 19:04:00', '2026-05-31 18:21:37'),
+	(71, '20260529-0071', 5, 1, NULL, 8, 'mesa', 'cobrada', 5, 79.00, 0.00, 7.90, 0.00, 86.90, '2026-05-29 15:35:00', '2026-05-29 16:42:00', NULL, 'tarjeta', 0.00, 86.90, 0.00, '2026-05-29 20:35:00', '2026-05-31 18:21:37'),
+	(72, '20260529-0072', 2, 2, NULL, 8, 'mesa', 'cobrada', 2, 87.50, 0.00, 8.75, 0.00, 96.25, '2026-05-29 15:52:00', '2026-05-29 16:53:00', NULL, 'tarjeta', 0.00, 96.25, 0.00, '2026-05-29 20:52:00', '2026-05-31 18:21:37'),
+	(73, '20260529-0073', 16, 4, NULL, 8, 'mesa', 'cobrada', 3, 10.70, 0.00, 1.07, 0.00, 11.77, '2026-05-29 12:47:00', '2026-05-29 13:18:00', NULL, 'mixto', 4.71, 7.06, 0.00, '2026-05-29 17:47:00', '2026-05-31 18:21:37'),
+	(74, '20260529-0074', 1, 3, 4, 8, 'mesa', 'cobrada', 2, 25.80, 0.00, 2.58, 0.00, 28.38, '2026-05-29 21:31:00', '2026-05-29 22:11:00', NULL, 'tarjeta', 0.00, 28.38, 0.00, '2026-05-30 02:31:00', '2026-05-31 18:21:37'),
+	(75, '20260529-0075', NULL, 2, NULL, 8, 'recoger', 'cobrada', 6, 28.50, 0.00, 2.85, 0.00, 31.35, '2026-05-29 14:51:00', '2026-05-29 16:06:00', NULL, 'bizum', 0.00, 31.35, 0.00, '2026-05-29 19:51:00', '2026-05-31 18:21:37'),
+	(76, '20260530-0076', 3, 2, NULL, 9, 'mesa', 'cobrada', 5, 37.50, 0.00, 3.75, 0.00, 41.25, '2026-05-30 15:41:00', '2026-05-30 16:44:00', NULL, 'tarjeta', 0.00, 41.25, 0.00, '2026-05-30 20:41:00', '2026-05-31 18:21:37'),
+	(77, '20260530-0077', 20, 1, 7, 9, 'mesa', 'cobrada', 2, 46.50, 0.00, 4.65, 0.00, 51.15, '2026-05-30 14:02:00', '2026-05-30 15:28:00', NULL, 'bizum', 0.00, 51.15, 0.00, '2026-05-30 19:02:00', '2026-05-31 18:21:38'),
+	(78, '20260530-0078', NULL, 2, 10, 9, 'barra', 'cobrada', 4, 36.60, 0.00, 3.66, 0.00, 40.26, '2026-05-30 20:52:00', '2026-05-30 22:14:00', NULL, 'tarjeta', 0.00, 40.26, 0.00, '2026-05-31 01:52:00', '2026-05-31 18:21:38'),
+	(79, '20260530-0079', NULL, 2, NULL, 9, 'recoger', 'cobrada', 5, 32.00, 0.00, 3.20, 0.00, 35.20, '2026-05-30 14:14:00', '2026-05-30 14:49:00', NULL, 'tarjeta', 0.00, 35.20, 0.00, '2026-05-30 19:14:00', '2026-05-31 18:21:38'),
+	(80, '20260530-0080', 4, 4, NULL, 9, 'mesa', 'cobrada', 4, 36.90, 0.00, 3.69, 0.00, 40.59, '2026-05-30 20:15:00', '2026-05-30 21:23:00', NULL, 'bizum', 0.00, 40.59, 0.00, '2026-05-31 01:15:00', '2026-05-31 18:21:38'),
+	(81, '20260530-0081', 17, 3, NULL, 9, 'mesa', 'cobrada', 4, 118.50, 0.00, 11.85, 0.00, 130.35, '2026-05-30 15:28:00', '2026-05-30 17:07:00', NULL, 'tarjeta', 0.00, 130.35, 0.00, '2026-05-30 20:28:00', '2026-05-31 18:21:38'),
+	(82, '20260530-0082', 11, 1, NULL, 9, 'mesa', 'cobrada', 3, 16.50, 0.00, 1.65, 0.00, 18.15, '2026-05-30 13:05:00', '2026-05-30 13:37:00', NULL, 'tarjeta', 0.00, 18.15, 0.00, '2026-05-30 18:05:00', '2026-05-31 18:21:38'),
+	(83, '20260530-0083', 5, 2, NULL, 9, 'mesa', 'cobrada', 1, 71.50, 0.00, 7.15, 0.00, 78.65, '2026-05-30 22:21:00', '2026-05-30 23:57:00', NULL, 'efectivo', 80.00, 0.00, 1.35, '2026-05-31 03:21:00', '2026-05-31 18:21:38'),
+	(84, '20260530-0084', 11, 4, NULL, 9, 'mesa', 'cobrada', 3, 45.70, 0.00, 4.57, 0.00, 50.27, '2026-05-30 14:10:00', '2026-05-30 15:49:00', NULL, 'tarjeta', 0.00, 50.27, 0.00, '2026-05-30 19:10:00', '2026-05-31 18:21:38'),
+	(85, '20260530-0085', 11, 4, NULL, 9, 'mesa', 'cobrada', 5, 86.00, 0.00, 8.60, 0.00, 94.60, '2026-05-30 21:48:00', '2026-05-30 22:46:00', NULL, 'mixto', 37.84, 56.76, 0.00, '2026-05-31 02:48:00', '2026-05-31 18:21:38'),
+	(86, '20260530-0086', NULL, 1, NULL, 9, 'barra', 'cobrada', 1, 53.00, 0.00, 5.30, 0.00, 58.30, '2026-05-30 13:31:00', '2026-05-30 14:32:00', NULL, 'bizum', 0.00, 58.30, 0.00, '2026-05-30 18:31:00', '2026-05-31 18:21:38'),
+	(87, '20260530-0087', 15, 4, 3, 9, 'mesa', 'cobrada', 6, 134.50, 0.00, 13.45, 0.00, 147.95, '2026-05-30 14:04:00', '2026-05-30 15:36:00', NULL, 'tarjeta', 0.00, 147.95, 0.00, '2026-05-30 19:04:00', '2026-05-31 18:21:38'),
+	(88, '20260530-0088', NULL, 2, NULL, 9, 'recoger', 'cobrada', 2, 42.60, 0.00, 4.26, 0.00, 46.86, '2026-05-30 13:16:00', '2026-05-30 14:40:00', NULL, 'efectivo', 50.00, 0.00, 3.14, '2026-05-30 18:16:00', '2026-05-31 18:21:38'),
+	(89, '20260530-0089', NULL, 1, NULL, 9, 'barra', 'cobrada', 3, 171.90, 0.00, 17.19, 0.00, 189.09, '2026-05-30 13:55:00', '2026-05-30 14:39:00', NULL, 'efectivo', 190.00, 0.00, 0.91, '2026-05-30 18:55:00', '2026-05-31 18:21:38'),
+	(90, '20260530-0090', NULL, 2, NULL, 9, 'barra', 'cobrada', 4, 27.60, 0.00, 2.76, 0.00, 30.36, '2026-05-30 23:52:00', '2026-05-31 01:23:00', NULL, 'bizum', 0.00, 30.36, 0.00, '2026-05-31 04:52:00', '2026-05-31 18:21:38'),
+	(91, '20260531-0091', NULL, 3, NULL, 10, 'barra', 'cobrada', 1, 81.90, 0.00, 8.19, 0.00, 90.09, '2026-05-31 11:57:38', '2026-05-31 12:36:38', NULL, 'tarjeta', 0.00, 90.09, 0.00, '2026-05-31 16:57:38', '2026-05-31 18:21:38'),
+	(92, '20260531-0092', 1, 3, 8, 10, 'mesa', 'cobrada', 4, 28.80, 0.00, 2.88, 0.00, 31.68, '2026-05-31 13:04:38', '2026-05-31 13:17:38', NULL, 'efectivo', 35.00, 0.00, 3.32, '2026-05-31 18:04:38', '2026-05-31 18:21:38'),
+	(93, '20260531-0093', 3, 3, NULL, 10, 'mesa', 'cobrada', 1, 38.00, 0.00, 3.80, 0.00, 41.80, '2026-05-31 13:06:38', '2026-05-31 13:14:38', NULL, 'tarjeta', 0.00, 41.80, 0.00, '2026-05-31 18:06:38', '2026-05-31 18:21:38'),
+	(94, '20260531-0094', 12, 2, 1, 10, 'mesa', 'cobrada', 3, 98.70, 0.00, 9.87, 0.00, 108.57, '2026-05-31 11:25:38', '2026-05-31 12:53:38', NULL, 'mixto', 43.43, 65.14, 0.00, '2026-05-31 16:25:38', '2026-05-31 18:21:38'),
+	(95, '20260531-0095', 5, 3, NULL, 10, 'mesa', 'cobrada', 4, 49.00, 0.00, 4.90, 0.00, 53.90, '2026-05-31 11:50:00', '2026-05-31 12:55:00', NULL, 'mixto', 21.56, 32.34, 0.00, '2026-05-31 16:50:00', '2026-05-31 18:21:38'),
+	(96, '20260531-0096', NULL, 3, 1, 10, 'recoger', 'cobrada', 1, 25.60, 0.00, 2.56, 0.00, 28.16, '2026-05-31 12:02:38', '2026-05-31 12:54:38', NULL, 'tarjeta', 0.00, 28.16, 0.00, '2026-05-31 17:02:38', '2026-05-31 18:21:38'),
+	(97, '20260531-0097', 8, 2, NULL, 10, 'mesa', 'cobrada', 5, 160.50, 0.00, 16.05, 0.00, 176.55, '2026-05-31 11:37:38', '2026-05-31 13:03:38', NULL, 'bizum', 0.00, 176.55, 0.00, '2026-05-31 16:37:38', '2026-05-31 18:21:38'),
+	(98, '20260531-0098', 12, 2, NULL, 10, 'mesa', 'cobrada', 4, 73.40, 0.00, 7.34, 0.00, 80.74, '2026-05-31 12:02:38', '2026-05-31 12:38:38', NULL, 'tarjeta', 0.00, 80.74, 0.00, '2026-05-31 17:02:38', '2026-05-31 18:21:38'),
+	(99, '20260531-0099', 13, 1, NULL, 10, 'mesa', 'cobrada', 4, 104.80, 0.00, 10.48, 0.00, 115.28, '2026-05-31 12:36:38', '2026-05-31 13:17:38', NULL, 'efectivo', 120.00, 0.00, 4.72, '2026-05-31 17:36:38', '2026-05-31 18:21:38'),
+	(100, '20260531-0100', 10, 4, NULL, 10, 'mesa', 'cobrada', 5, 20.60, 0.00, 2.06, 0.00, 22.66, '2026-05-31 11:05:00', '2026-05-31 11:39:00', NULL, 'bizum', 0.00, 22.66, 0.00, '2026-05-31 16:05:00', '2026-05-31 18:21:38'),
+	(101, '20260531-0101', 10, 1, NULL, 10, 'mesa', 'cobrada', 5, 51.30, 0.00, 5.13, 0.00, 56.43, '2026-05-31 13:03:38', '2026-05-31 13:14:38', NULL, 'efectivo', 60.00, 0.00, 3.57, '2026-05-31 18:03:38', '2026-05-31 18:21:38'),
+	(102, '20260531-A102', 1, 2, NULL, NULL, 'mesa', 'enviada', 5, 49.50, 0.00, 4.95, 0.00, 54.45, '2026-05-31 12:16:38', NULL, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-31 17:16:38', '2026-05-31 18:21:38'),
+	(103, '20260531-A103', 2, 4, NULL, NULL, 'mesa', 'preparando', 4, 84.60, 0.00, 8.46, 0.00, 93.06, '2026-05-31 12:57:38', NULL, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-31 17:57:38', '2026-05-31 18:21:38'),
+	(104, '20260531-A104', 3, 4, NULL, NULL, 'mesa', 'abierta', 4, 46.00, 0.00, 4.60, 0.00, 50.60, '2026-05-31 12:09:38', NULL, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-31 17:09:38', '2026-05-31 18:21:38'),
+	(105, '20260531-A105', 4, 1, NULL, NULL, 'mesa', 'abierta', 2, 40.00, 0.00, 4.00, 0.00, 44.00, '2026-05-31 12:08:38', NULL, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-31 17:08:38', '2026-05-31 18:21:38');
+
+-- Volcando estructura para tabla tpv_hosteleria.comanda_items
+CREATE TABLE IF NOT EXISTS `comanda_items` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `comanda_id` bigint unsigned NOT NULL,
+  `producto_id` bigint unsigned NOT NULL,
+  `producto_nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cantidad` decimal(10,2) NOT NULL,
+  `precio_unitario` decimal(10,2) NOT NULL,
+  `iva` decimal(5,2) NOT NULL,
+  `descuento` decimal(5,2) NOT NULL DEFAULT '0.00',
+  `subtotal` decimal(12,2) NOT NULL,
+  `total` decimal(12,2) NOT NULL,
+  `estado` enum('pendiente','enviado','preparando','listo','servido','anulado') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pendiente',
+  `notas` text COLLATE utf8mb4_unicode_ci,
+  `enviado_at` datetime DEFAULT NULL,
+  `listo_at` datetime DEFAULT NULL,
+  `servido_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `comanda_items_comanda_id_foreign` (`comanda_id`),
+  KEY `comanda_items_producto_id_foreign` (`producto_id`),
+  CONSTRAINT `comanda_items_comanda_id_foreign` FOREIGN KEY (`comanda_id`) REFERENCES `comandas` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `comanda_items_producto_id_foreign` FOREIGN KEY (`producto_id`) REFERENCES `productos` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=421 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.comanda_items: ~420 rows (aproximadamente)
+DELETE FROM `comanda_items`;
+INSERT INTO `comanda_items` (`id`, `comanda_id`, `producto_id`, `producto_nombre`, `cantidad`, `precio_unitario`, `iva`, `descuento`, `subtotal`, `total`, `estado`, `notas`, `enviado_at`, `listo_at`, `servido_at`, `created_at`, `updated_at`) VALUES
+	(1, 1, 2, 'Croquetas caseras (6 ud)', 3.00, 7.00, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-25 12:14:00', '2026-05-25 12:22:00', '2026-05-25 12:29:00', '2026-05-25 17:14:00', '2026-05-25 17:56:00'),
+	(2, 1, 11, 'Pulpo a la gallega', 2.00, 16.50, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-25 12:14:00', '2026-05-25 12:22:00', '2026-05-25 12:29:00', '2026-05-25 17:14:00', '2026-05-25 17:56:00'),
+	(3, 1, 12, 'Spaghetti carbonara', 2.00, 10.50, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-25 12:14:00', '2026-05-25 12:22:00', '2026-05-25 12:29:00', '2026-05-25 17:14:00', '2026-05-25 17:56:00'),
+	(4, 1, 21, 'Helado (3 bolas)', 3.00, 5.00, 10.00, 0.00, 15.00, 16.50, 'servido', NULL, '2026-05-25 12:14:00', '2026-05-25 12:22:00', '2026-05-25 12:29:00', '2026-05-25 17:14:00', '2026-05-25 17:56:00'),
+	(5, 1, 25, 'Agua mineral', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-25 12:14:00', '2026-05-25 12:22:00', '2026-05-25 12:29:00', '2026-05-25 17:14:00', '2026-05-25 17:56:00'),
+	(6, 2, 1, 'Ensalada Cesar', 3.00, 8.50, 10.00, 0.00, 25.50, 28.05, 'servido', NULL, '2026-05-25 13:07:00', '2026-05-25 13:15:00', '2026-05-25 13:22:00', '2026-05-25 18:07:00', '2026-05-25 19:07:00'),
+	(7, 2, 5, 'Entrecot a la parrilla', 3.00, 18.50, 10.00, 0.00, 55.50, 61.05, 'servido', NULL, '2026-05-25 13:07:00', '2026-05-25 13:15:00', '2026-05-25 13:22:00', '2026-05-25 18:07:00', '2026-05-25 19:07:00'),
+	(8, 2, 7, 'Pollo asado con patatas', 2.00, 12.00, 10.00, 0.00, 24.00, 26.40, 'servido', NULL, '2026-05-25 13:07:00', '2026-05-25 13:15:00', '2026-05-25 13:22:00', '2026-05-25 18:07:00', '2026-05-25 19:07:00'),
+	(9, 2, 10, 'Bacalao al pil pil', 1.00, 18.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-25 13:07:00', '2026-05-25 13:15:00', '2026-05-25 13:22:00', '2026-05-25 18:07:00', '2026-05-25 19:07:00'),
+	(10, 2, 26, 'Cana Estrella', 2.00, 2.20, 10.00, 0.00, 4.40, 4.84, 'servido', NULL, '2026-05-25 13:07:00', '2026-05-25 13:15:00', '2026-05-25 13:22:00', '2026-05-25 18:07:00', '2026-05-25 19:07:00'),
+	(11, 2, 27, 'Cerveza 1/3', 3.00, 3.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-25 13:07:00', '2026-05-25 13:15:00', '2026-05-25 13:22:00', '2026-05-25 18:07:00', '2026-05-25 19:07:00'),
+	(12, 3, 1, 'Ensalada Cesar', 2.00, 8.50, 10.00, 0.00, 17.00, 18.70, 'servido', NULL, '2026-05-25 16:45:00', '2026-05-25 16:53:00', '2026-05-25 17:00:00', '2026-05-25 21:45:00', '2026-05-25 23:16:00'),
+	(13, 3, 15, 'Pizza Margarita', 1.00, 9.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-25 16:45:00', '2026-05-25 16:53:00', '2026-05-25 17:00:00', '2026-05-25 21:45:00', '2026-05-25 23:16:00'),
+	(14, 3, 20, 'Flan casero', 1.00, 4.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-25 16:45:00', '2026-05-25 16:53:00', '2026-05-25 17:00:00', '2026-05-25 21:45:00', '2026-05-25 23:16:00'),
+	(15, 3, 23, 'Coca Cola Zero', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-25 16:45:00', '2026-05-25 16:53:00', '2026-05-25 17:00:00', '2026-05-25 21:45:00', '2026-05-25 23:16:00'),
+	(16, 3, 26, 'Cana Estrella', 2.00, 2.20, 10.00, 0.00, 4.40, 4.84, 'servido', NULL, '2026-05-25 16:45:00', '2026-05-25 16:53:00', '2026-05-25 17:00:00', '2026-05-25 21:45:00', '2026-05-25 23:16:00'),
+	(17, 4, 14, 'Penne al pesto', 2.00, 9.50, 10.00, 0.00, 19.00, 20.90, 'servido', NULL, '2026-05-25 23:39:00', '2026-05-25 23:47:00', '2026-05-25 23:54:00', '2026-05-26 04:39:00', '2026-05-26 06:03:00'),
+	(18, 4, 21, 'Helado (3 bolas)', 2.00, 5.00, 10.00, 0.00, 10.00, 11.00, 'servido', NULL, '2026-05-25 23:39:00', '2026-05-25 23:47:00', '2026-05-25 23:54:00', '2026-05-26 04:39:00', '2026-05-26 06:03:00'),
+	(19, 4, 23, 'Coca Cola Zero', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-25 23:39:00', '2026-05-25 23:47:00', '2026-05-25 23:54:00', '2026-05-26 04:39:00', '2026-05-26 06:03:00'),
+	(20, 4, 35, 'Te', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-25 23:39:00', '2026-05-25 23:47:00', '2026-05-25 23:54:00', '2026-05-26 04:39:00', '2026-05-26 06:03:00'),
+	(21, 5, 6, 'Solomillo al pimienta', 2.00, 22.00, 10.00, 0.00, 44.00, 48.40, 'servido', NULL, '2026-05-25 23:55:00', '2026-05-26 00:03:00', '2026-05-26 00:10:00', '2026-05-26 04:55:00', '2026-05-26 05:26:00'),
+	(22, 5, 10, 'Bacalao al pil pil', 3.00, 18.00, 10.00, 0.00, 54.00, 59.40, 'servido', NULL, '2026-05-25 23:55:00', '2026-05-26 00:03:00', '2026-05-26 00:10:00', '2026-05-26 04:55:00', '2026-05-26 05:26:00'),
+	(23, 6, 14, 'Penne al pesto', 2.00, 9.50, 10.00, 0.00, 19.00, 20.90, 'servido', NULL, '2026-05-25 13:48:00', '2026-05-25 13:56:00', '2026-05-25 14:03:00', '2026-05-25 18:48:00', '2026-05-25 20:04:00'),
+	(24, 6, 22, 'Coca Cola', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-25 13:48:00', '2026-05-25 13:56:00', '2026-05-25 14:03:00', '2026-05-25 18:48:00', '2026-05-25 20:04:00'),
+	(25, 6, 34, 'Cortado', 2.00, 1.50, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-25 13:48:00', '2026-05-25 13:56:00', '2026-05-25 14:03:00', '2026-05-25 18:48:00', '2026-05-25 20:04:00'),
+	(26, 7, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-25 22:22:00', '2026-05-25 22:30:00', '2026-05-25 22:37:00', '2026-05-26 03:22:00', '2026-05-26 04:39:00'),
+	(27, 7, 30, 'Copa vino blanco', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-25 22:22:00', '2026-05-25 22:30:00', '2026-05-25 22:37:00', '2026-05-26 03:22:00', '2026-05-26 04:39:00'),
+	(28, 7, 32, 'Cafe solo', 1.00, 1.40, 10.00, 0.00, 1.40, 1.54, 'servido', NULL, '2026-05-25 22:22:00', '2026-05-25 22:30:00', '2026-05-25 22:37:00', '2026-05-26 03:22:00', '2026-05-26 04:39:00'),
+	(29, 8, 10, 'Bacalao al pil pil', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-25 14:36:00', '2026-05-25 14:44:00', '2026-05-25 14:51:00', '2026-05-25 19:36:00', '2026-05-25 20:49:00'),
+	(30, 8, 15, 'Pizza Margarita', 1.00, 9.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-25 14:36:00', '2026-05-25 14:44:00', '2026-05-25 14:51:00', '2026-05-25 19:36:00', '2026-05-25 20:49:00'),
+	(31, 9, 1, 'Ensalada Cesar', 2.00, 8.50, 10.00, 0.00, 17.00, 18.70, 'servido', NULL, '2026-05-25 21:00:00', '2026-05-25 21:08:00', '2026-05-25 21:15:00', '2026-05-26 02:00:00', '2026-05-26 03:40:00'),
+	(32, 9, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-25 21:00:00', '2026-05-25 21:08:00', '2026-05-25 21:15:00', '2026-05-26 02:00:00', '2026-05-26 03:40:00'),
+	(33, 9, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-25 21:00:00', '2026-05-25 21:08:00', '2026-05-25 21:15:00', '2026-05-26 02:00:00', '2026-05-26 03:40:00'),
+	(34, 9, 26, 'Cana Estrella', 2.00, 2.20, 10.00, 0.00, 4.40, 4.84, 'servido', NULL, '2026-05-25 21:00:00', '2026-05-25 21:08:00', '2026-05-25 21:15:00', '2026-05-26 02:00:00', '2026-05-26 03:40:00'),
+	(35, 10, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-25 15:41:00', '2026-05-25 15:49:00', '2026-05-25 15:56:00', '2026-05-25 20:41:00', '2026-05-25 21:54:00'),
+	(36, 10, 22, 'Coca Cola', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-25 15:41:00', '2026-05-25 15:49:00', '2026-05-25 15:56:00', '2026-05-25 20:41:00', '2026-05-25 21:54:00'),
+	(37, 10, 25, 'Agua mineral', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-25 15:41:00', '2026-05-25 15:49:00', '2026-05-25 15:56:00', '2026-05-25 20:41:00', '2026-05-25 21:54:00'),
+	(38, 11, 6, 'Solomillo al pimienta', 3.00, 22.00, 10.00, 0.00, 66.00, 72.60, 'servido', NULL, '2026-05-25 21:26:00', '2026-05-25 21:34:00', '2026-05-25 21:41:00', '2026-05-26 02:26:00', '2026-05-26 03:11:00'),
+	(39, 11, 9, 'Lubina al horno', 3.00, 19.50, 10.00, 0.00, 58.50, 64.35, 'servido', NULL, '2026-05-25 21:26:00', '2026-05-25 21:34:00', '2026-05-25 21:41:00', '2026-05-26 02:26:00', '2026-05-26 03:11:00'),
+	(40, 11, 12, 'Spaghetti carbonara', 1.00, 10.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-25 21:26:00', '2026-05-25 21:34:00', '2026-05-25 21:41:00', '2026-05-26 02:26:00', '2026-05-26 03:11:00'),
+	(41, 11, 15, 'Pizza Margarita', 3.00, 9.00, 10.00, 0.00, 27.00, 29.70, 'servido', NULL, '2026-05-25 21:26:00', '2026-05-25 21:34:00', '2026-05-25 21:41:00', '2026-05-26 02:26:00', '2026-05-26 03:11:00'),
+	(42, 11, 17, 'Pizza Barbacoa', 2.00, 12.00, 10.00, 0.00, 24.00, 26.40, 'servido', NULL, '2026-05-25 21:26:00', '2026-05-25 21:34:00', '2026-05-25 21:41:00', '2026-05-26 02:26:00', '2026-05-26 03:11:00'),
+	(43, 11, 18, 'Tarta de queso', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-25 21:26:00', '2026-05-25 21:34:00', '2026-05-25 21:41:00', '2026-05-26 02:26:00', '2026-05-26 03:11:00'),
+	(44, 12, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-25 21:47:00', '2026-05-25 21:55:00', '2026-05-25 22:02:00', '2026-05-26 02:47:00', '2026-05-26 03:26:00'),
+	(45, 12, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-25 21:47:00', '2026-05-25 21:55:00', '2026-05-25 22:02:00', '2026-05-26 02:47:00', '2026-05-26 03:26:00'),
+	(46, 12, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-25 21:47:00', '2026-05-25 21:55:00', '2026-05-25 22:02:00', '2026-05-26 02:47:00', '2026-05-26 03:26:00'),
+	(47, 12, 24, 'Fanta Naranja', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-25 21:47:00', '2026-05-25 21:55:00', '2026-05-25 22:02:00', '2026-05-26 02:47:00', '2026-05-26 03:26:00'),
+	(48, 12, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-25 21:47:00', '2026-05-25 21:55:00', '2026-05-25 22:02:00', '2026-05-26 02:47:00', '2026-05-26 03:26:00'),
+	(49, 13, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-25 22:47:00', '2026-05-25 22:55:00', '2026-05-25 23:02:00', '2026-05-26 03:47:00', '2026-05-26 04:56:00'),
+	(50, 13, 14, 'Penne al pesto', 1.00, 9.50, 10.00, 0.00, 9.50, 10.45, 'servido', NULL, '2026-05-25 22:47:00', '2026-05-25 22:55:00', '2026-05-25 23:02:00', '2026-05-26 03:47:00', '2026-05-26 04:56:00'),
+	(51, 13, 16, 'Pizza Cuatro Quesos', 1.00, 11.50, 10.00, 0.00, 11.50, 12.65, 'servido', NULL, '2026-05-25 22:47:00', '2026-05-25 22:55:00', '2026-05-25 23:02:00', '2026-05-26 03:47:00', '2026-05-26 04:56:00'),
+	(52, 13, 19, 'Tiramisu', 2.00, 6.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-25 22:47:00', '2026-05-25 22:55:00', '2026-05-25 23:02:00', '2026-05-26 03:47:00', '2026-05-26 04:56:00'),
+	(53, 13, 28, 'Cerveza sin alcohol', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-25 22:47:00', '2026-05-25 22:55:00', '2026-05-25 23:02:00', '2026-05-26 03:47:00', '2026-05-26 04:56:00'),
+	(54, 13, 34, 'Cortado', 3.00, 1.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-25 22:47:00', '2026-05-25 22:55:00', '2026-05-25 23:02:00', '2026-05-26 03:47:00', '2026-05-26 04:56:00'),
+	(55, 14, 5, 'Entrecot a la parrilla', 2.00, 18.50, 10.00, 0.00, 37.00, 40.70, 'servido', NULL, '2026-05-25 14:18:00', '2026-05-25 14:26:00', '2026-05-25 14:33:00', '2026-05-25 19:18:00', '2026-05-25 20:58:00'),
+	(56, 14, 19, 'Tiramisu', 2.00, 6.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-25 14:18:00', '2026-05-25 14:26:00', '2026-05-25 14:33:00', '2026-05-25 19:18:00', '2026-05-25 20:58:00'),
+	(57, 14, 20, 'Flan casero', 1.00, 4.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-25 14:18:00', '2026-05-25 14:26:00', '2026-05-25 14:33:00', '2026-05-25 19:18:00', '2026-05-25 20:58:00'),
+	(58, 14, 25, 'Agua mineral', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-25 14:18:00', '2026-05-25 14:26:00', '2026-05-25 14:33:00', '2026-05-25 19:18:00', '2026-05-25 20:58:00'),
+	(59, 14, 29, 'Copa vino tinto', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-25 14:18:00', '2026-05-25 14:26:00', '2026-05-25 14:33:00', '2026-05-25 19:18:00', '2026-05-25 20:58:00'),
+	(60, 15, 23, 'Coca Cola Zero', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-25 22:12:00', '2026-05-25 22:20:00', '2026-05-25 22:27:00', '2026-05-26 03:12:00', '2026-05-26 03:41:00'),
+	(61, 15, 30, 'Copa vino blanco', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-25 22:12:00', '2026-05-25 22:20:00', '2026-05-25 22:27:00', '2026-05-26 03:12:00', '2026-05-26 03:41:00'),
+	(62, 16, 10, 'Bacalao al pil pil', 1.00, 18.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-25 21:52:00', '2026-05-25 22:00:00', '2026-05-25 22:07:00', '2026-05-26 02:52:00', '2026-05-26 03:45:00'),
+	(63, 16, 13, 'Lasagna boloñesa', 2.00, 11.00, 10.00, 0.00, 22.00, 24.20, 'servido', NULL, '2026-05-25 21:52:00', '2026-05-25 22:00:00', '2026-05-25 22:07:00', '2026-05-26 02:52:00', '2026-05-26 03:45:00'),
+	(64, 16, 15, 'Pizza Margarita', 1.00, 9.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-25 21:52:00', '2026-05-25 22:00:00', '2026-05-25 22:07:00', '2026-05-26 02:52:00', '2026-05-26 03:45:00'),
+	(65, 16, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-25 21:52:00', '2026-05-25 22:00:00', '2026-05-25 22:07:00', '2026-05-26 02:52:00', '2026-05-26 03:45:00'),
+	(66, 16, 30, 'Copa vino blanco', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-25 21:52:00', '2026-05-25 22:00:00', '2026-05-25 22:07:00', '2026-05-26 02:52:00', '2026-05-26 03:45:00'),
+	(67, 17, 2, 'Croquetas caseras (6 ud)', 1.00, 7.00, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-26 17:56:00', '2026-05-26 18:04:00', '2026-05-26 18:11:00', '2026-05-26 22:56:00', '2026-05-26 23:35:00'),
+	(68, 17, 8, 'Costillas BBQ', 3.00, 14.50, 10.00, 0.00, 43.50, 47.85, 'servido', NULL, '2026-05-26 17:56:00', '2026-05-26 18:04:00', '2026-05-26 18:11:00', '2026-05-26 22:56:00', '2026-05-26 23:35:00'),
+	(69, 18, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-26 16:59:00', '2026-05-26 17:07:00', '2026-05-26 17:14:00', '2026-05-26 21:59:00', '2026-05-26 22:43:00'),
+	(70, 18, 5, 'Entrecot a la parrilla', 2.00, 18.50, 10.00, 0.00, 37.00, 40.70, 'servido', NULL, '2026-05-26 16:59:00', '2026-05-26 17:07:00', '2026-05-26 17:14:00', '2026-05-26 21:59:00', '2026-05-26 22:43:00'),
+	(71, 18, 18, 'Tarta de queso', 2.00, 5.50, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-26 16:59:00', '2026-05-26 17:07:00', '2026-05-26 17:14:00', '2026-05-26 21:59:00', '2026-05-26 22:43:00'),
+	(72, 18, 35, 'Te', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-26 16:59:00', '2026-05-26 17:07:00', '2026-05-26 17:14:00', '2026-05-26 21:59:00', '2026-05-26 22:43:00'),
+	(73, 19, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:08:00'),
+	(74, 19, 24, 'Fanta Naranja', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:08:00'),
+	(75, 19, 30, 'Copa vino blanco', 3.00, 3.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:08:00'),
+	(76, 19, 34, 'Cortado', 1.00, 1.50, 10.00, 0.00, 1.50, 1.65, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:08:00'),
+	(77, 19, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:08:00'),
+	(78, 20, 1, 'Ensalada Cesar', 2.00, 8.50, 10.00, 0.00, 17.00, 18.70, 'servido', NULL, '2026-05-26 14:37:00', '2026-05-26 14:45:00', '2026-05-26 14:52:00', '2026-05-26 19:37:00', '2026-05-26 21:14:00'),
+	(79, 20, 4, 'Gazpacho andaluz', 3.00, 5.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-26 14:37:00', '2026-05-26 14:45:00', '2026-05-26 14:52:00', '2026-05-26 19:37:00', '2026-05-26 21:14:00'),
+	(80, 20, 12, 'Spaghetti carbonara', 2.00, 10.50, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-26 14:37:00', '2026-05-26 14:45:00', '2026-05-26 14:52:00', '2026-05-26 19:37:00', '2026-05-26 21:14:00'),
+	(81, 20, 20, 'Flan casero', 2.00, 4.50, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-26 14:37:00', '2026-05-26 14:45:00', '2026-05-26 14:52:00', '2026-05-26 19:37:00', '2026-05-26 21:14:00'),
+	(82, 20, 23, 'Coca Cola Zero', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-26 14:37:00', '2026-05-26 14:45:00', '2026-05-26 14:52:00', '2026-05-26 19:37:00', '2026-05-26 21:14:00'),
+	(83, 20, 30, 'Copa vino blanco', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-26 14:37:00', '2026-05-26 14:45:00', '2026-05-26 14:52:00', '2026-05-26 19:37:00', '2026-05-26 21:14:00'),
+	(84, 21, 11, 'Pulpo a la gallega', 2.00, 16.50, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-26 20:07:00', '2026-05-26 20:15:00', '2026-05-26 20:22:00', '2026-05-27 01:07:00', '2026-05-27 01:56:00'),
+	(85, 21, 12, 'Spaghetti carbonara', 3.00, 10.50, 10.00, 0.00, 31.50, 34.65, 'servido', NULL, '2026-05-26 20:07:00', '2026-05-26 20:15:00', '2026-05-26 20:22:00', '2026-05-27 01:07:00', '2026-05-27 01:56:00'),
+	(86, 21, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-26 20:07:00', '2026-05-26 20:15:00', '2026-05-26 20:22:00', '2026-05-27 01:07:00', '2026-05-27 01:56:00'),
+	(87, 21, 22, 'Coca Cola', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-26 20:07:00', '2026-05-26 20:15:00', '2026-05-26 20:22:00', '2026-05-27 01:07:00', '2026-05-27 01:56:00'),
+	(88, 22, 19, 'Tiramisu', 2.00, 6.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-26 15:18:00', '2026-05-26 15:26:00', '2026-05-26 15:33:00', '2026-05-26 20:18:00', '2026-05-26 21:40:00'),
+	(89, 22, 30, 'Copa vino blanco', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-26 15:18:00', '2026-05-26 15:26:00', '2026-05-26 15:33:00', '2026-05-26 20:18:00', '2026-05-26 21:40:00'),
+	(90, 23, 5, 'Entrecot a la parrilla', 3.00, 18.50, 10.00, 0.00, 55.50, 61.05, 'servido', NULL, '2026-05-26 18:39:00', '2026-05-26 18:47:00', '2026-05-26 18:54:00', '2026-05-26 23:39:00', '2026-05-27 00:56:00'),
+	(91, 23, 6, 'Solomillo al pimienta', 1.00, 22.00, 10.00, 0.00, 22.00, 24.20, 'servido', NULL, '2026-05-26 18:39:00', '2026-05-26 18:47:00', '2026-05-26 18:54:00', '2026-05-26 23:39:00', '2026-05-27 00:56:00'),
+	(92, 23, 8, 'Costillas BBQ', 3.00, 14.50, 10.00, 0.00, 43.50, 47.85, 'servido', NULL, '2026-05-26 18:39:00', '2026-05-26 18:47:00', '2026-05-26 18:54:00', '2026-05-26 23:39:00', '2026-05-27 00:56:00'),
+	(93, 23, 12, 'Spaghetti carbonara', 2.00, 10.50, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-26 18:39:00', '2026-05-26 18:47:00', '2026-05-26 18:54:00', '2026-05-26 23:39:00', '2026-05-27 00:56:00'),
+	(94, 23, 25, 'Agua mineral', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-26 18:39:00', '2026-05-26 18:47:00', '2026-05-26 18:54:00', '2026-05-26 23:39:00', '2026-05-27 00:56:00'),
+	(95, 24, 6, 'Solomillo al pimienta', 2.00, 22.00, 10.00, 0.00, 44.00, 48.40, 'servido', NULL, '2026-05-26 20:28:00', '2026-05-26 20:36:00', '2026-05-26 20:43:00', '2026-05-27 01:28:00', '2026-05-27 02:45:00'),
+	(96, 24, 16, 'Pizza Cuatro Quesos', 3.00, 11.50, 10.00, 0.00, 34.50, 37.95, 'servido', NULL, '2026-05-26 20:28:00', '2026-05-26 20:36:00', '2026-05-26 20:43:00', '2026-05-27 01:28:00', '2026-05-27 02:45:00'),
+	(97, 25, 9, 'Lubina al horno', 1.00, 19.50, 10.00, 0.00, 19.50, 21.45, 'servido', NULL, '2026-05-26 17:19:00', '2026-05-26 17:27:00', '2026-05-26 17:34:00', '2026-05-26 22:19:00', '2026-05-26 23:03:00'),
+	(98, 25, 11, 'Pulpo a la gallega', 2.00, 16.50, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-26 17:19:00', '2026-05-26 17:27:00', '2026-05-26 17:34:00', '2026-05-26 22:19:00', '2026-05-26 23:03:00'),
+	(99, 25, 19, 'Tiramisu', 3.00, 6.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-26 17:19:00', '2026-05-26 17:27:00', '2026-05-26 17:34:00', '2026-05-26 22:19:00', '2026-05-26 23:03:00'),
+	(100, 25, 22, 'Coca Cola', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-26 17:19:00', '2026-05-26 17:27:00', '2026-05-26 17:34:00', '2026-05-26 22:19:00', '2026-05-26 23:03:00'),
+	(101, 25, 26, 'Cana Estrella', 2.00, 2.20, 10.00, 0.00, 4.40, 4.84, 'servido', NULL, '2026-05-26 17:19:00', '2026-05-26 17:27:00', '2026-05-26 17:34:00', '2026-05-26 22:19:00', '2026-05-26 23:03:00'),
+	(102, 25, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-26 17:19:00', '2026-05-26 17:27:00', '2026-05-26 17:34:00', '2026-05-26 22:19:00', '2026-05-26 23:03:00'),
+	(103, 26, 4, 'Gazpacho andaluz', 2.00, 5.50, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-26 11:06:00', '2026-05-26 11:14:00', '2026-05-26 11:21:00', '2026-05-26 16:06:00', '2026-05-26 17:27:00'),
+	(104, 26, 10, 'Bacalao al pil pil', 3.00, 18.00, 10.00, 0.00, 54.00, 59.40, 'servido', NULL, '2026-05-26 11:06:00', '2026-05-26 11:14:00', '2026-05-26 11:21:00', '2026-05-26 16:06:00', '2026-05-26 17:27:00'),
+	(105, 26, 18, 'Tarta de queso', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-26 11:06:00', '2026-05-26 11:14:00', '2026-05-26 11:21:00', '2026-05-26 16:06:00', '2026-05-26 17:27:00'),
+	(106, 26, 25, 'Agua mineral', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-26 11:06:00', '2026-05-26 11:14:00', '2026-05-26 11:21:00', '2026-05-26 16:06:00', '2026-05-26 17:27:00'),
+	(107, 26, 28, 'Cerveza sin alcohol', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-26 11:06:00', '2026-05-26 11:14:00', '2026-05-26 11:21:00', '2026-05-26 16:06:00', '2026-05-26 17:27:00'),
+	(108, 26, 35, 'Te', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-26 11:06:00', '2026-05-26 11:14:00', '2026-05-26 11:21:00', '2026-05-26 16:06:00', '2026-05-26 17:27:00'),
+	(109, 27, 14, 'Penne al pesto', 1.00, 9.50, 10.00, 0.00, 9.50, 10.45, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:25:00'),
+	(110, 27, 16, 'Pizza Cuatro Quesos', 3.00, 11.50, 10.00, 0.00, 34.50, 37.95, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:25:00'),
+	(111, 27, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:25:00'),
+	(112, 27, 24, 'Fanta Naranja', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:25:00'),
+	(113, 27, 31, 'Botella Rioja Crianza', 1.00, 18.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-26 16:37:00', '2026-05-26 16:45:00', '2026-05-26 16:52:00', '2026-05-26 21:37:00', '2026-05-26 22:25:00'),
+	(114, 28, 12, 'Spaghetti carbonara', 3.00, 10.50, 10.00, 0.00, 31.50, 34.65, 'servido', NULL, '2026-05-26 20:26:00', '2026-05-26 20:34:00', '2026-05-26 20:41:00', '2026-05-27 01:26:00', '2026-05-27 03:02:00'),
+	(115, 28, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-26 20:26:00', '2026-05-26 20:34:00', '2026-05-26 20:41:00', '2026-05-27 01:26:00', '2026-05-27 03:02:00'),
+	(116, 28, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-26 20:26:00', '2026-05-26 20:34:00', '2026-05-26 20:41:00', '2026-05-27 01:26:00', '2026-05-27 03:02:00'),
+	(117, 28, 28, 'Cerveza sin alcohol', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-26 20:26:00', '2026-05-26 20:34:00', '2026-05-26 20:41:00', '2026-05-27 01:26:00', '2026-05-27 03:02:00'),
+	(118, 28, 32, 'Cafe solo', 3.00, 1.40, 10.00, 0.00, 4.20, 4.62, 'servido', NULL, '2026-05-26 20:26:00', '2026-05-26 20:34:00', '2026-05-26 20:41:00', '2026-05-27 01:26:00', '2026-05-27 03:02:00'),
+	(119, 28, 34, 'Cortado', 1.00, 1.50, 10.00, 0.00, 1.50, 1.65, 'servido', NULL, '2026-05-26 20:26:00', '2026-05-26 20:34:00', '2026-05-26 20:41:00', '2026-05-27 01:26:00', '2026-05-27 03:02:00'),
+	(120, 29, 6, 'Solomillo al pimienta', 1.00, 22.00, 10.00, 0.00, 22.00, 24.20, 'servido', NULL, '2026-05-26 19:36:00', '2026-05-26 19:44:00', '2026-05-26 19:51:00', '2026-05-27 00:36:00', '2026-05-27 01:22:00'),
+	(121, 29, 12, 'Spaghetti carbonara', 2.00, 10.50, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-26 19:36:00', '2026-05-26 19:44:00', '2026-05-26 19:51:00', '2026-05-27 00:36:00', '2026-05-27 01:22:00'),
+	(122, 29, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-26 19:36:00', '2026-05-26 19:44:00', '2026-05-26 19:51:00', '2026-05-27 00:36:00', '2026-05-27 01:22:00'),
+	(123, 29, 29, 'Copa vino tinto', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-26 19:36:00', '2026-05-26 19:44:00', '2026-05-26 19:51:00', '2026-05-27 00:36:00', '2026-05-27 01:22:00'),
+	(124, 30, 3, 'Tabla de iberico', 3.00, 14.50, 10.00, 0.00, 43.50, 47.85, 'servido', NULL, '2026-05-27 13:47:00', '2026-05-27 13:55:00', '2026-05-27 14:02:00', '2026-05-27 18:47:00', '2026-05-27 19:24:00'),
+	(125, 30, 4, 'Gazpacho andaluz', 3.00, 5.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-27 13:47:00', '2026-05-27 13:55:00', '2026-05-27 14:02:00', '2026-05-27 18:47:00', '2026-05-27 19:24:00'),
+	(126, 30, 9, 'Lubina al horno', 3.00, 19.50, 10.00, 0.00, 58.50, 64.35, 'servido', NULL, '2026-05-27 13:47:00', '2026-05-27 13:55:00', '2026-05-27 14:02:00', '2026-05-27 18:47:00', '2026-05-27 19:24:00'),
+	(127, 30, 30, 'Copa vino blanco', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-27 13:47:00', '2026-05-27 13:55:00', '2026-05-27 14:02:00', '2026-05-27 18:47:00', '2026-05-27 19:24:00'),
+	(128, 30, 31, 'Botella Rioja Crianza', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-27 13:47:00', '2026-05-27 13:55:00', '2026-05-27 14:02:00', '2026-05-27 18:47:00', '2026-05-27 19:24:00'),
+	(129, 31, 21, 'Helado (3 bolas)', 1.00, 5.00, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-27 15:52:00', '2026-05-27 16:00:00', '2026-05-27 16:07:00', '2026-05-27 20:52:00', '2026-05-27 22:26:00'),
+	(130, 31, 22, 'Coca Cola', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-27 15:52:00', '2026-05-27 16:00:00', '2026-05-27 16:07:00', '2026-05-27 20:52:00', '2026-05-27 22:26:00'),
+	(131, 31, 27, 'Cerveza 1/3', 2.00, 3.00, 10.00, 0.00, 6.00, 6.60, 'servido', NULL, '2026-05-27 15:52:00', '2026-05-27 16:00:00', '2026-05-27 16:07:00', '2026-05-27 20:52:00', '2026-05-27 22:26:00'),
+	(132, 32, 21, 'Helado (3 bolas)', 3.00, 5.00, 10.00, 0.00, 15.00, 16.50, 'servido', NULL, '2026-05-27 20:21:00', '2026-05-27 20:29:00', '2026-05-27 20:36:00', '2026-05-28 01:21:00', '2026-05-28 02:49:00'),
+	(133, 32, 32, 'Cafe solo', 1.00, 1.40, 10.00, 0.00, 1.40, 1.54, 'servido', NULL, '2026-05-27 20:21:00', '2026-05-27 20:29:00', '2026-05-27 20:36:00', '2026-05-28 01:21:00', '2026-05-28 02:49:00'),
+	(134, 33, 4, 'Gazpacho andaluz', 2.00, 5.50, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-27 20:50:00', '2026-05-27 20:58:00', '2026-05-27 21:05:00', '2026-05-28 01:50:00', '2026-05-28 02:17:00'),
+	(135, 33, 9, 'Lubina al horno', 3.00, 19.50, 10.00, 0.00, 58.50, 64.35, 'servido', NULL, '2026-05-27 20:50:00', '2026-05-27 20:58:00', '2026-05-27 21:05:00', '2026-05-28 01:50:00', '2026-05-28 02:17:00'),
+	(136, 33, 18, 'Tarta de queso', 2.00, 5.50, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-27 20:50:00', '2026-05-27 20:58:00', '2026-05-27 21:05:00', '2026-05-28 01:50:00', '2026-05-28 02:17:00'),
+	(137, 33, 19, 'Tiramisu', 2.00, 6.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-27 20:50:00', '2026-05-27 20:58:00', '2026-05-27 21:05:00', '2026-05-28 01:50:00', '2026-05-28 02:17:00'),
+	(138, 33, 25, 'Agua mineral', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-27 20:50:00', '2026-05-27 20:58:00', '2026-05-27 21:05:00', '2026-05-28 01:50:00', '2026-05-28 02:17:00'),
+	(139, 34, 2, 'Croquetas caseras (6 ud)', 1.00, 7.00, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-27 14:15:00', '2026-05-27 14:23:00', '2026-05-27 14:30:00', '2026-05-27 19:15:00', '2026-05-27 20:27:00'),
+	(140, 34, 9, 'Lubina al horno', 3.00, 19.50, 10.00, 0.00, 58.50, 64.35, 'servido', NULL, '2026-05-27 14:15:00', '2026-05-27 14:23:00', '2026-05-27 14:30:00', '2026-05-27 19:15:00', '2026-05-27 20:27:00'),
+	(141, 34, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-27 14:15:00', '2026-05-27 14:23:00', '2026-05-27 14:30:00', '2026-05-27 19:15:00', '2026-05-27 20:27:00'),
+	(142, 34, 24, 'Fanta Naranja', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-27 14:15:00', '2026-05-27 14:23:00', '2026-05-27 14:30:00', '2026-05-27 19:15:00', '2026-05-27 20:27:00'),
+	(143, 34, 25, 'Agua mineral', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-27 14:15:00', '2026-05-27 14:23:00', '2026-05-27 14:30:00', '2026-05-27 19:15:00', '2026-05-27 20:27:00'),
+	(144, 35, 5, 'Entrecot a la parrilla', 1.00, 18.50, 10.00, 0.00, 18.50, 20.35, 'servido', NULL, '2026-05-27 23:55:00', '2026-05-28 00:03:00', '2026-05-28 00:10:00', '2026-05-28 04:55:00', '2026-05-28 06:22:00'),
+	(145, 35, 10, 'Bacalao al pil pil', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-27 23:55:00', '2026-05-28 00:03:00', '2026-05-28 00:10:00', '2026-05-28 04:55:00', '2026-05-28 06:22:00'),
+	(146, 35, 16, 'Pizza Cuatro Quesos', 3.00, 11.50, 10.00, 0.00, 34.50, 37.95, 'servido', NULL, '2026-05-27 23:55:00', '2026-05-28 00:03:00', '2026-05-28 00:10:00', '2026-05-28 04:55:00', '2026-05-28 06:22:00'),
+	(147, 35, 20, 'Flan casero', 1.00, 4.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-27 23:55:00', '2026-05-28 00:03:00', '2026-05-28 00:10:00', '2026-05-28 04:55:00', '2026-05-28 06:22:00'),
+	(148, 35, 27, 'Cerveza 1/3', 3.00, 3.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-27 23:55:00', '2026-05-28 00:03:00', '2026-05-28 00:10:00', '2026-05-28 04:55:00', '2026-05-28 06:22:00'),
+	(149, 36, 4, 'Gazpacho andaluz', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-27 15:15:00', '2026-05-27 15:23:00', '2026-05-27 15:30:00', '2026-05-27 20:15:00', '2026-05-27 21:50:00'),
+	(150, 36, 6, 'Solomillo al pimienta', 2.00, 22.00, 10.00, 0.00, 44.00, 48.40, 'servido', NULL, '2026-05-27 15:15:00', '2026-05-27 15:23:00', '2026-05-27 15:30:00', '2026-05-27 20:15:00', '2026-05-27 21:50:00'),
+	(151, 36, 11, 'Pulpo a la gallega', 1.00, 16.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-27 15:15:00', '2026-05-27 15:23:00', '2026-05-27 15:30:00', '2026-05-27 20:15:00', '2026-05-27 21:50:00'),
+	(152, 36, 27, 'Cerveza 1/3', 1.00, 3.00, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-27 15:15:00', '2026-05-27 15:23:00', '2026-05-27 15:30:00', '2026-05-27 20:15:00', '2026-05-27 21:50:00'),
+	(153, 37, 16, 'Pizza Cuatro Quesos', 3.00, 11.50, 10.00, 0.00, 34.50, 37.95, 'servido', NULL, '2026-05-27 15:24:00', '2026-05-27 15:32:00', '2026-05-27 15:39:00', '2026-05-27 20:24:00', '2026-05-27 21:39:00'),
+	(154, 37, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-27 15:24:00', '2026-05-27 15:32:00', '2026-05-27 15:39:00', '2026-05-27 20:24:00', '2026-05-27 21:39:00'),
+	(155, 37, 19, 'Tiramisu', 1.00, 6.00, 10.00, 0.00, 6.00, 6.60, 'servido', NULL, '2026-05-27 15:24:00', '2026-05-27 15:32:00', '2026-05-27 15:39:00', '2026-05-27 20:24:00', '2026-05-27 21:39:00'),
+	(156, 37, 23, 'Coca Cola Zero', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-27 15:24:00', '2026-05-27 15:32:00', '2026-05-27 15:39:00', '2026-05-27 20:24:00', '2026-05-27 21:39:00'),
+	(157, 37, 26, 'Cana Estrella', 3.00, 2.20, 10.00, 0.00, 6.60, 7.26, 'servido', NULL, '2026-05-27 15:24:00', '2026-05-27 15:32:00', '2026-05-27 15:39:00', '2026-05-27 20:24:00', '2026-05-27 21:39:00'),
+	(158, 37, 30, 'Copa vino blanco', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-27 15:24:00', '2026-05-27 15:32:00', '2026-05-27 15:39:00', '2026-05-27 20:24:00', '2026-05-27 21:39:00'),
+	(159, 38, 5, 'Entrecot a la parrilla', 3.00, 18.50, 10.00, 0.00, 55.50, 61.05, 'servido', NULL, '2026-05-27 17:44:00', '2026-05-27 17:52:00', '2026-05-27 17:59:00', '2026-05-27 22:44:00', '2026-05-27 23:53:00'),
+	(160, 38, 7, 'Pollo asado con patatas', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-27 17:44:00', '2026-05-27 17:52:00', '2026-05-27 17:59:00', '2026-05-27 22:44:00', '2026-05-27 23:53:00'),
+	(161, 38, 14, 'Penne al pesto', 1.00, 9.50, 10.00, 0.00, 9.50, 10.45, 'servido', NULL, '2026-05-27 17:44:00', '2026-05-27 17:52:00', '2026-05-27 17:59:00', '2026-05-27 22:44:00', '2026-05-27 23:53:00'),
+	(162, 38, 15, 'Pizza Margarita', 2.00, 9.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-27 17:44:00', '2026-05-27 17:52:00', '2026-05-27 17:59:00', '2026-05-27 22:44:00', '2026-05-27 23:53:00'),
+	(163, 38, 23, 'Coca Cola Zero', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-27 17:44:00', '2026-05-27 17:52:00', '2026-05-27 17:59:00', '2026-05-27 22:44:00', '2026-05-27 23:53:00'),
+	(164, 38, 30, 'Copa vino blanco', 3.00, 3.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-27 17:44:00', '2026-05-27 17:52:00', '2026-05-27 17:59:00', '2026-05-27 22:44:00', '2026-05-27 23:53:00'),
+	(165, 39, 1, 'Ensalada Cesar', 2.00, 8.50, 10.00, 0.00, 17.00, 18.70, 'servido', NULL, '2026-05-27 22:11:00', '2026-05-27 22:19:00', '2026-05-27 22:26:00', '2026-05-28 03:11:00', '2026-05-28 04:39:00'),
+	(166, 39, 14, 'Penne al pesto', 3.00, 9.50, 10.00, 0.00, 28.50, 31.35, 'servido', NULL, '2026-05-27 22:11:00', '2026-05-27 22:19:00', '2026-05-27 22:26:00', '2026-05-28 03:11:00', '2026-05-28 04:39:00'),
+	(167, 39, 20, 'Flan casero', 2.00, 4.50, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-27 22:11:00', '2026-05-27 22:19:00', '2026-05-27 22:26:00', '2026-05-28 03:11:00', '2026-05-28 04:39:00'),
+	(168, 39, 23, 'Coca Cola Zero', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-27 22:11:00', '2026-05-27 22:19:00', '2026-05-27 22:26:00', '2026-05-28 03:11:00', '2026-05-28 04:39:00'),
+	(169, 40, 2, 'Croquetas caseras (6 ud)', 2.00, 7.00, 10.00, 0.00, 14.00, 15.40, 'servido', NULL, '2026-05-27 21:02:00', '2026-05-27 21:10:00', '2026-05-27 21:17:00', '2026-05-28 02:02:00', '2026-05-28 03:08:00'),
+	(170, 40, 11, 'Pulpo a la gallega', 3.00, 16.50, 10.00, 0.00, 49.50, 54.45, 'servido', NULL, '2026-05-27 21:02:00', '2026-05-27 21:10:00', '2026-05-27 21:17:00', '2026-05-28 02:02:00', '2026-05-28 03:08:00'),
+	(171, 40, 12, 'Spaghetti carbonara', 1.00, 10.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-27 21:02:00', '2026-05-27 21:10:00', '2026-05-27 21:17:00', '2026-05-28 02:02:00', '2026-05-28 03:08:00'),
+	(172, 40, 18, 'Tarta de queso', 3.00, 5.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-27 21:02:00', '2026-05-27 21:10:00', '2026-05-27 21:17:00', '2026-05-28 02:02:00', '2026-05-28 03:08:00'),
+	(173, 41, 5, 'Entrecot a la parrilla', 2.00, 18.50, 10.00, 0.00, 37.00, 40.70, 'servido', NULL, '2026-05-27 13:32:00', '2026-05-27 13:40:00', '2026-05-27 13:47:00', '2026-05-27 18:32:00', '2026-05-27 19:57:00'),
+	(174, 41, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-27 13:32:00', '2026-05-27 13:40:00', '2026-05-27 13:47:00', '2026-05-27 18:32:00', '2026-05-27 19:57:00'),
+	(175, 41, 27, 'Cerveza 1/3', 2.00, 3.00, 10.00, 0.00, 6.00, 6.60, 'servido', NULL, '2026-05-27 13:32:00', '2026-05-27 13:40:00', '2026-05-27 13:47:00', '2026-05-27 18:32:00', '2026-05-27 19:57:00'),
+	(176, 42, 3, 'Tabla de iberico', 3.00, 14.50, 10.00, 0.00, 43.50, 47.85, 'servido', NULL, '2026-05-27 22:15:00', '2026-05-27 22:23:00', '2026-05-27 22:30:00', '2026-05-28 03:15:00', '2026-05-28 03:45:00'),
+	(177, 42, 5, 'Entrecot a la parrilla', 1.00, 18.50, 10.00, 0.00, 18.50, 20.35, 'servido', NULL, '2026-05-27 22:15:00', '2026-05-27 22:23:00', '2026-05-27 22:30:00', '2026-05-28 03:15:00', '2026-05-28 03:45:00'),
+	(178, 42, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-27 22:15:00', '2026-05-27 22:23:00', '2026-05-27 22:30:00', '2026-05-28 03:15:00', '2026-05-28 03:45:00'),
+	(179, 42, 18, 'Tarta de queso', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-27 22:15:00', '2026-05-27 22:23:00', '2026-05-27 22:30:00', '2026-05-28 03:15:00', '2026-05-28 03:45:00'),
+	(180, 42, 20, 'Flan casero', 2.00, 4.50, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-27 22:15:00', '2026-05-27 22:23:00', '2026-05-27 22:30:00', '2026-05-28 03:15:00', '2026-05-28 03:45:00'),
+	(181, 43, 9, 'Lubina al horno', 2.00, 19.50, 10.00, 0.00, 39.00, 42.90, 'servido', NULL, '2026-05-27 13:58:00', '2026-05-27 14:06:00', '2026-05-27 14:13:00', '2026-05-27 18:58:00', '2026-05-27 19:32:00'),
+	(182, 43, 12, 'Spaghetti carbonara', 1.00, 10.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-27 13:58:00', '2026-05-27 14:06:00', '2026-05-27 14:13:00', '2026-05-27 18:58:00', '2026-05-27 19:32:00'),
+	(183, 43, 20, 'Flan casero', 1.00, 4.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-27 13:58:00', '2026-05-27 14:06:00', '2026-05-27 14:13:00', '2026-05-27 18:58:00', '2026-05-27 19:32:00'),
+	(184, 43, 26, 'Cana Estrella', 2.00, 2.20, 10.00, 0.00, 4.40, 4.84, 'servido', NULL, '2026-05-27 13:58:00', '2026-05-27 14:06:00', '2026-05-27 14:13:00', '2026-05-27 18:58:00', '2026-05-27 19:32:00'),
+	(185, 44, 2, 'Croquetas caseras (6 ud)', 1.00, 7.00, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-28 13:29:00', '2026-05-28 13:37:00', '2026-05-28 13:44:00', '2026-05-28 18:29:00', '2026-05-28 18:56:00'),
+	(186, 44, 21, 'Helado (3 bolas)', 1.00, 5.00, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-28 13:29:00', '2026-05-28 13:37:00', '2026-05-28 13:44:00', '2026-05-28 18:29:00', '2026-05-28 18:56:00'),
+	(187, 44, 29, 'Copa vino tinto', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-28 13:29:00', '2026-05-28 13:37:00', '2026-05-28 13:44:00', '2026-05-28 18:29:00', '2026-05-28 18:56:00'),
+	(188, 45, 2, 'Croquetas caseras (6 ud)', 3.00, 7.00, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-28 20:25:00', '2026-05-28 20:33:00', '2026-05-28 20:40:00', '2026-05-29 01:25:00', '2026-05-29 03:02:00'),
+	(189, 45, 4, 'Gazpacho andaluz', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-28 20:25:00', '2026-05-28 20:33:00', '2026-05-28 20:40:00', '2026-05-29 01:25:00', '2026-05-29 03:02:00'),
+	(190, 46, 7, 'Pollo asado con patatas', 3.00, 12.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-28 14:03:00', '2026-05-28 14:11:00', '2026-05-28 14:18:00', '2026-05-28 19:03:00', '2026-05-28 20:22:00'),
+	(191, 46, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-28 14:03:00', '2026-05-28 14:11:00', '2026-05-28 14:18:00', '2026-05-28 19:03:00', '2026-05-28 20:22:00'),
+	(192, 46, 18, 'Tarta de queso', 3.00, 5.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-28 14:03:00', '2026-05-28 14:11:00', '2026-05-28 14:18:00', '2026-05-28 19:03:00', '2026-05-28 20:22:00'),
+	(193, 46, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-28 14:03:00', '2026-05-28 14:11:00', '2026-05-28 14:18:00', '2026-05-28 19:03:00', '2026-05-28 20:22:00'),
+	(194, 46, 31, 'Botella Rioja Crianza', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-28 14:03:00', '2026-05-28 14:11:00', '2026-05-28 14:18:00', '2026-05-28 19:03:00', '2026-05-28 20:22:00'),
+	(195, 47, 11, 'Pulpo a la gallega', 1.00, 16.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-28 15:22:00', '2026-05-28 15:30:00', '2026-05-28 15:37:00', '2026-05-28 20:22:00', '2026-05-28 21:38:00'),
+	(196, 47, 16, 'Pizza Cuatro Quesos', 2.00, 11.50, 10.00, 0.00, 23.00, 25.30, 'servido', NULL, '2026-05-28 15:22:00', '2026-05-28 15:30:00', '2026-05-28 15:37:00', '2026-05-28 20:22:00', '2026-05-28 21:38:00'),
+	(197, 47, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-28 15:22:00', '2026-05-28 15:30:00', '2026-05-28 15:37:00', '2026-05-28 20:22:00', '2026-05-28 21:38:00'),
+	(198, 47, 25, 'Agua mineral', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-28 15:22:00', '2026-05-28 15:30:00', '2026-05-28 15:37:00', '2026-05-28 20:22:00', '2026-05-28 21:38:00'),
+	(199, 47, 29, 'Copa vino tinto', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-28 15:22:00', '2026-05-28 15:30:00', '2026-05-28 15:37:00', '2026-05-28 20:22:00', '2026-05-28 21:38:00'),
+	(200, 47, 34, 'Cortado', 1.00, 1.50, 10.00, 0.00, 1.50, 1.65, 'servido', NULL, '2026-05-28 15:22:00', '2026-05-28 15:30:00', '2026-05-28 15:37:00', '2026-05-28 20:22:00', '2026-05-28 21:38:00'),
+	(201, 48, 15, 'Pizza Margarita', 3.00, 9.00, 10.00, 0.00, 27.00, 29.70, 'servido', NULL, '2026-05-28 12:00:00', '2026-05-28 12:08:00', '2026-05-28 12:15:00', '2026-05-28 17:00:00', '2026-05-28 18:13:00'),
+	(202, 48, 17, 'Pizza Barbacoa', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-28 12:00:00', '2026-05-28 12:08:00', '2026-05-28 12:15:00', '2026-05-28 17:00:00', '2026-05-28 18:13:00'),
+	(203, 48, 26, 'Cana Estrella', 1.00, 2.20, 10.00, 0.00, 2.20, 2.42, 'servido', NULL, '2026-05-28 12:00:00', '2026-05-28 12:08:00', '2026-05-28 12:15:00', '2026-05-28 17:00:00', '2026-05-28 18:13:00'),
+	(204, 48, 32, 'Cafe solo', 2.00, 1.40, 10.00, 0.00, 2.80, 3.08, 'servido', NULL, '2026-05-28 12:00:00', '2026-05-28 12:08:00', '2026-05-28 12:15:00', '2026-05-28 17:00:00', '2026-05-28 18:13:00'),
+	(205, 48, 33, 'Cafe con leche', 2.00, 1.60, 10.00, 0.00, 3.20, 3.52, 'servido', NULL, '2026-05-28 12:00:00', '2026-05-28 12:08:00', '2026-05-28 12:15:00', '2026-05-28 17:00:00', '2026-05-28 18:13:00'),
+	(206, 49, 29, 'Copa vino tinto', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-28 21:37:00', '2026-05-28 21:45:00', '2026-05-28 21:52:00', '2026-05-29 02:37:00', '2026-05-29 04:01:00'),
+	(207, 49, 30, 'Copa vino blanco', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-28 21:37:00', '2026-05-28 21:45:00', '2026-05-28 21:52:00', '2026-05-29 02:37:00', '2026-05-29 04:01:00'),
+	(208, 50, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-28 20:14:00', '2026-05-28 20:22:00', '2026-05-28 20:29:00', '2026-05-29 01:14:00', '2026-05-29 01:41:00'),
+	(209, 50, 14, 'Penne al pesto', 2.00, 9.50, 10.00, 0.00, 19.00, 20.90, 'servido', NULL, '2026-05-28 20:14:00', '2026-05-28 20:22:00', '2026-05-28 20:29:00', '2026-05-29 01:14:00', '2026-05-29 01:41:00'),
+	(210, 50, 26, 'Cana Estrella', 1.00, 2.20, 10.00, 0.00, 2.20, 2.42, 'servido', NULL, '2026-05-28 20:14:00', '2026-05-28 20:22:00', '2026-05-28 20:29:00', '2026-05-29 01:14:00', '2026-05-29 01:41:00'),
+	(211, 50, 29, 'Copa vino tinto', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-28 20:14:00', '2026-05-28 20:22:00', '2026-05-28 20:29:00', '2026-05-29 01:14:00', '2026-05-29 01:41:00'),
+	(212, 50, 31, 'Botella Rioja Crianza', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-28 20:14:00', '2026-05-28 20:22:00', '2026-05-28 20:29:00', '2026-05-29 01:14:00', '2026-05-29 01:41:00'),
+	(213, 51, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-28 19:47:00', '2026-05-28 19:55:00', '2026-05-28 20:02:00', '2026-05-29 00:47:00', '2026-05-29 01:55:00'),
+	(214, 51, 18, 'Tarta de queso', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-28 19:47:00', '2026-05-28 19:55:00', '2026-05-28 20:02:00', '2026-05-29 00:47:00', '2026-05-29 01:55:00'),
+	(215, 52, 7, 'Pollo asado con patatas', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-28 23:10:00', '2026-05-28 23:18:00', '2026-05-28 23:25:00', '2026-05-29 04:10:00', '2026-05-29 05:14:00'),
+	(216, 52, 10, 'Bacalao al pil pil', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-28 23:10:00', '2026-05-28 23:18:00', '2026-05-28 23:25:00', '2026-05-29 04:10:00', '2026-05-29 05:14:00'),
+	(217, 52, 14, 'Penne al pesto', 3.00, 9.50, 10.00, 0.00, 28.50, 31.35, 'servido', NULL, '2026-05-28 23:10:00', '2026-05-28 23:18:00', '2026-05-28 23:25:00', '2026-05-29 04:10:00', '2026-05-29 05:14:00'),
+	(218, 53, 24, 'Fanta Naranja', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-28 13:18:00', '2026-05-28 13:26:00', '2026-05-28 13:33:00', '2026-05-28 18:18:00', '2026-05-28 18:54:00'),
+	(219, 53, 34, 'Cortado', 2.00, 1.50, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-28 13:18:00', '2026-05-28 13:26:00', '2026-05-28 13:33:00', '2026-05-28 18:18:00', '2026-05-28 18:54:00'),
+	(220, 54, 13, 'Lasagna boloñesa', 2.00, 11.00, 10.00, 0.00, 22.00, 24.20, 'servido', NULL, '2026-05-28 20:53:00', '2026-05-28 21:01:00', '2026-05-28 21:08:00', '2026-05-29 01:53:00', '2026-05-29 02:35:00'),
+	(221, 54, 18, 'Tarta de queso', 3.00, 5.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-28 20:53:00', '2026-05-28 21:01:00', '2026-05-28 21:08:00', '2026-05-29 01:53:00', '2026-05-29 02:35:00'),
+	(222, 54, 28, 'Cerveza sin alcohol', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-28 20:53:00', '2026-05-28 21:01:00', '2026-05-28 21:08:00', '2026-05-29 01:53:00', '2026-05-29 02:35:00'),
+	(223, 54, 34, 'Cortado', 1.00, 1.50, 10.00, 0.00, 1.50, 1.65, 'servido', NULL, '2026-05-28 20:53:00', '2026-05-28 21:01:00', '2026-05-28 21:08:00', '2026-05-29 01:53:00', '2026-05-29 02:35:00'),
+	(224, 55, 10, 'Bacalao al pil pil', 1.00, 18.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-28 15:26:00', '2026-05-28 15:34:00', '2026-05-28 15:41:00', '2026-05-28 20:26:00', '2026-05-28 21:44:00'),
+	(225, 55, 25, 'Agua mineral', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-28 15:26:00', '2026-05-28 15:34:00', '2026-05-28 15:41:00', '2026-05-28 20:26:00', '2026-05-28 21:44:00'),
+	(226, 56, 33, 'Cafe con leche', 1.00, 1.60, 10.00, 0.00, 1.60, 1.76, 'servido', NULL, '2026-05-28 13:45:00', '2026-05-28 13:53:00', '2026-05-28 14:00:00', '2026-05-28 18:45:00', '2026-05-28 19:48:00'),
+	(227, 56, 34, 'Cortado', 3.00, 1.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-28 13:45:00', '2026-05-28 13:53:00', '2026-05-28 14:00:00', '2026-05-28 18:45:00', '2026-05-28 19:48:00'),
+	(228, 57, 3, 'Tabla de iberico', 2.00, 14.50, 10.00, 0.00, 29.00, 31.90, 'servido', NULL, '2026-05-28 11:40:00', '2026-05-28 11:48:00', '2026-05-28 11:55:00', '2026-05-28 16:40:00', '2026-05-28 17:05:00'),
+	(229, 57, 22, 'Coca Cola', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-28 11:40:00', '2026-05-28 11:48:00', '2026-05-28 11:55:00', '2026-05-28 16:40:00', '2026-05-28 17:05:00'),
+	(230, 58, 7, 'Pollo asado con patatas', 2.00, 12.00, 10.00, 0.00, 24.00, 26.40, 'servido', NULL, '2026-05-28 20:58:00', '2026-05-28 21:06:00', '2026-05-28 21:13:00', '2026-05-29 01:58:00', '2026-05-29 03:23:00'),
+	(231, 58, 32, 'Cafe solo', 3.00, 1.40, 10.00, 0.00, 4.20, 4.62, 'servido', NULL, '2026-05-28 20:58:00', '2026-05-28 21:06:00', '2026-05-28 21:13:00', '2026-05-29 01:58:00', '2026-05-29 03:23:00'),
+	(232, 58, 33, 'Cafe con leche', 1.00, 1.60, 10.00, 0.00, 1.60, 1.76, 'servido', NULL, '2026-05-28 20:58:00', '2026-05-28 21:06:00', '2026-05-28 21:13:00', '2026-05-29 01:58:00', '2026-05-29 03:23:00'),
+	(233, 59, 7, 'Pollo asado con patatas', 1.00, 12.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-28 15:50:00', '2026-05-28 15:58:00', '2026-05-28 16:05:00', '2026-05-28 20:50:00', '2026-05-28 21:25:00'),
+	(234, 59, 9, 'Lubina al horno', 3.00, 19.50, 10.00, 0.00, 58.50, 64.35, 'servido', NULL, '2026-05-28 15:50:00', '2026-05-28 15:58:00', '2026-05-28 16:05:00', '2026-05-28 20:50:00', '2026-05-28 21:25:00'),
+	(235, 59, 19, 'Tiramisu', 2.00, 6.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-28 15:50:00', '2026-05-28 15:58:00', '2026-05-28 16:05:00', '2026-05-28 20:50:00', '2026-05-28 21:25:00'),
+	(236, 59, 22, 'Coca Cola', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-28 15:50:00', '2026-05-28 15:58:00', '2026-05-28 16:05:00', '2026-05-28 20:50:00', '2026-05-28 21:25:00'),
+	(237, 59, 29, 'Copa vino tinto', 2.00, 3.50, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-28 15:50:00', '2026-05-28 15:58:00', '2026-05-28 16:05:00', '2026-05-28 20:50:00', '2026-05-28 21:25:00'),
+	(238, 59, 33, 'Cafe con leche', 3.00, 1.60, 10.00, 0.00, 4.80, 5.28, 'servido', NULL, '2026-05-28 15:50:00', '2026-05-28 15:58:00', '2026-05-28 16:05:00', '2026-05-28 20:50:00', '2026-05-28 21:25:00'),
+	(239, 60, 7, 'Pollo asado con patatas', 2.00, 12.00, 10.00, 0.00, 24.00, 26.40, 'servido', NULL, '2026-05-28 13:55:00', '2026-05-28 14:03:00', '2026-05-28 14:10:00', '2026-05-28 18:55:00', '2026-05-28 20:11:00'),
+	(240, 60, 8, 'Costillas BBQ', 2.00, 14.50, 10.00, 0.00, 29.00, 31.90, 'servido', NULL, '2026-05-28 13:55:00', '2026-05-28 14:03:00', '2026-05-28 14:10:00', '2026-05-28 18:55:00', '2026-05-28 20:11:00'),
+	(241, 60, 11, 'Pulpo a la gallega', 3.00, 16.50, 10.00, 0.00, 49.50, 54.45, 'servido', NULL, '2026-05-28 13:55:00', '2026-05-28 14:03:00', '2026-05-28 14:10:00', '2026-05-28 18:55:00', '2026-05-28 20:11:00'),
+	(242, 60, 17, 'Pizza Barbacoa', 3.00, 12.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-28 13:55:00', '2026-05-28 14:03:00', '2026-05-28 14:10:00', '2026-05-28 18:55:00', '2026-05-28 20:11:00'),
+	(243, 60, 32, 'Cafe solo', 1.00, 1.40, 10.00, 0.00, 1.40, 1.54, 'servido', NULL, '2026-05-28 13:55:00', '2026-05-28 14:03:00', '2026-05-28 14:10:00', '2026-05-28 18:55:00', '2026-05-28 20:11:00'),
+	(244, 60, 33, 'Cafe con leche', 2.00, 1.60, 10.00, 0.00, 3.20, 3.52, 'servido', NULL, '2026-05-28 13:55:00', '2026-05-28 14:03:00', '2026-05-28 14:10:00', '2026-05-28 18:55:00', '2026-05-28 20:11:00'),
+	(245, 61, 10, 'Bacalao al pil pil', 1.00, 18.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-29 19:20:00', '2026-05-29 19:28:00', '2026-05-29 19:35:00', '2026-05-30 00:20:00', '2026-05-30 01:05:00'),
+	(246, 61, 29, 'Copa vino tinto', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-29 19:20:00', '2026-05-29 19:28:00', '2026-05-29 19:35:00', '2026-05-30 00:20:00', '2026-05-30 01:05:00'),
+	(247, 61, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-29 19:20:00', '2026-05-29 19:28:00', '2026-05-29 19:35:00', '2026-05-30 00:20:00', '2026-05-30 01:05:00'),
+	(248, 62, 7, 'Pollo asado con patatas', 3.00, 12.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-29 17:54:00', '2026-05-29 18:02:00', '2026-05-29 18:09:00', '2026-05-29 22:54:00', '2026-05-29 23:48:00'),
+	(249, 62, 12, 'Spaghetti carbonara', 3.00, 10.50, 10.00, 0.00, 31.50, 34.65, 'servido', NULL, '2026-05-29 17:54:00', '2026-05-29 18:02:00', '2026-05-29 18:09:00', '2026-05-29 22:54:00', '2026-05-29 23:48:00'),
+	(250, 63, 6, 'Solomillo al pimienta', 1.00, 22.00, 10.00, 0.00, 22.00, 24.20, 'servido', NULL, '2026-05-29 12:33:00', '2026-05-29 12:41:00', '2026-05-29 12:48:00', '2026-05-29 17:33:00', '2026-05-29 19:01:00'),
+	(251, 63, 12, 'Spaghetti carbonara', 2.00, 10.50, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-29 12:33:00', '2026-05-29 12:41:00', '2026-05-29 12:48:00', '2026-05-29 17:33:00', '2026-05-29 19:01:00'),
+	(252, 63, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-29 12:33:00', '2026-05-29 12:41:00', '2026-05-29 12:48:00', '2026-05-29 17:33:00', '2026-05-29 19:01:00'),
+	(253, 63, 23, 'Coca Cola Zero', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-29 12:33:00', '2026-05-29 12:41:00', '2026-05-29 12:48:00', '2026-05-29 17:33:00', '2026-05-29 19:01:00'),
+	(254, 63, 24, 'Fanta Naranja', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-29 12:33:00', '2026-05-29 12:41:00', '2026-05-29 12:48:00', '2026-05-29 17:33:00', '2026-05-29 19:01:00'),
+	(255, 64, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-29 22:52:00', '2026-05-29 23:00:00', '2026-05-29 23:07:00', '2026-05-30 03:52:00', '2026-05-30 05:31:00'),
+	(256, 64, 7, 'Pollo asado con patatas', 3.00, 12.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-29 22:52:00', '2026-05-29 23:00:00', '2026-05-29 23:07:00', '2026-05-30 03:52:00', '2026-05-30 05:31:00'),
+	(257, 64, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-29 22:52:00', '2026-05-29 23:00:00', '2026-05-29 23:07:00', '2026-05-30 03:52:00', '2026-05-30 05:31:00'),
+	(258, 64, 35, 'Te', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-29 22:52:00', '2026-05-29 23:00:00', '2026-05-29 23:07:00', '2026-05-30 03:52:00', '2026-05-30 05:31:00'),
+	(259, 65, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-29 23:29:00', '2026-05-29 23:37:00', '2026-05-29 23:44:00', '2026-05-30 04:29:00', '2026-05-30 04:59:00'),
+	(260, 65, 11, 'Pulpo a la gallega', 1.00, 16.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-29 23:29:00', '2026-05-29 23:37:00', '2026-05-29 23:44:00', '2026-05-30 04:29:00', '2026-05-30 04:59:00'),
+	(261, 65, 15, 'Pizza Margarita', 1.00, 9.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-29 23:29:00', '2026-05-29 23:37:00', '2026-05-29 23:44:00', '2026-05-30 04:29:00', '2026-05-30 04:59:00'),
+	(262, 66, 5, 'Entrecot a la parrilla', 1.00, 18.50, 10.00, 0.00, 18.50, 20.35, 'servido', NULL, '2026-05-29 14:46:00', '2026-05-29 14:54:00', '2026-05-29 15:01:00', '2026-05-29 19:46:00', '2026-05-29 20:12:00'),
+	(263, 66, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-29 14:46:00', '2026-05-29 14:54:00', '2026-05-29 15:01:00', '2026-05-29 19:46:00', '2026-05-29 20:12:00'),
+	(264, 66, 11, 'Pulpo a la gallega', 3.00, 16.50, 10.00, 0.00, 49.50, 54.45, 'servido', NULL, '2026-05-29 14:46:00', '2026-05-29 14:54:00', '2026-05-29 15:01:00', '2026-05-29 19:46:00', '2026-05-29 20:12:00'),
+	(265, 66, 30, 'Copa vino blanco', 3.00, 3.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-29 14:46:00', '2026-05-29 14:54:00', '2026-05-29 15:01:00', '2026-05-29 19:46:00', '2026-05-29 20:12:00'),
+	(266, 66, 31, 'Botella Rioja Crianza', 3.00, 18.00, 10.00, 0.00, 54.00, 59.40, 'servido', NULL, '2026-05-29 14:46:00', '2026-05-29 14:54:00', '2026-05-29 15:01:00', '2026-05-29 19:46:00', '2026-05-29 20:12:00'),
+	(267, 66, 32, 'Cafe solo', 1.00, 1.40, 10.00, 0.00, 1.40, 1.54, 'servido', NULL, '2026-05-29 14:46:00', '2026-05-29 14:54:00', '2026-05-29 15:01:00', '2026-05-29 19:46:00', '2026-05-29 20:12:00'),
+	(268, 67, 4, 'Gazpacho andaluz', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-29 14:10:00', '2026-05-29 14:18:00', '2026-05-29 14:25:00', '2026-05-29 19:10:00', '2026-05-29 20:01:00'),
+	(269, 67, 17, 'Pizza Barbacoa', 2.00, 12.00, 10.00, 0.00, 24.00, 26.40, 'servido', NULL, '2026-05-29 14:10:00', '2026-05-29 14:18:00', '2026-05-29 14:25:00', '2026-05-29 19:10:00', '2026-05-29 20:01:00'),
+	(270, 67, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-29 14:10:00', '2026-05-29 14:18:00', '2026-05-29 14:25:00', '2026-05-29 19:10:00', '2026-05-29 20:01:00'),
+	(271, 67, 23, 'Coca Cola Zero', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-29 14:10:00', '2026-05-29 14:18:00', '2026-05-29 14:25:00', '2026-05-29 19:10:00', '2026-05-29 20:01:00'),
+	(272, 68, 1, 'Ensalada Cesar', 2.00, 8.50, 10.00, 0.00, 17.00, 18.70, 'servido', NULL, '2026-05-29 14:47:00', '2026-05-29 14:55:00', '2026-05-29 15:02:00', '2026-05-29 19:47:00', '2026-05-29 21:04:00'),
+	(273, 68, 4, 'Gazpacho andaluz', 2.00, 5.50, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-29 14:47:00', '2026-05-29 14:55:00', '2026-05-29 15:02:00', '2026-05-29 19:47:00', '2026-05-29 21:04:00'),
+	(274, 68, 9, 'Lubina al horno', 1.00, 19.50, 10.00, 0.00, 19.50, 21.45, 'servido', NULL, '2026-05-29 14:47:00', '2026-05-29 14:55:00', '2026-05-29 15:02:00', '2026-05-29 19:47:00', '2026-05-29 21:04:00'),
+	(275, 68, 28, 'Cerveza sin alcohol', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-29 14:47:00', '2026-05-29 14:55:00', '2026-05-29 15:02:00', '2026-05-29 19:47:00', '2026-05-29 21:04:00'),
+	(276, 68, 30, 'Copa vino blanco', 3.00, 3.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-29 14:47:00', '2026-05-29 14:55:00', '2026-05-29 15:02:00', '2026-05-29 19:47:00', '2026-05-29 21:04:00'),
+	(277, 69, 4, 'Gazpacho andaluz', 2.00, 5.50, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-29 14:36:00', '2026-05-29 14:44:00', '2026-05-29 14:51:00', '2026-05-29 19:36:00', '2026-05-29 20:22:00'),
+	(278, 69, 11, 'Pulpo a la gallega', 3.00, 16.50, 10.00, 0.00, 49.50, 54.45, 'servido', NULL, '2026-05-29 14:36:00', '2026-05-29 14:44:00', '2026-05-29 14:51:00', '2026-05-29 19:36:00', '2026-05-29 20:22:00'),
+	(279, 69, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-29 14:36:00', '2026-05-29 14:44:00', '2026-05-29 14:51:00', '2026-05-29 19:36:00', '2026-05-29 20:22:00'),
+	(280, 69, 33, 'Cafe con leche', 1.00, 1.60, 10.00, 0.00, 1.60, 1.76, 'servido', NULL, '2026-05-29 14:36:00', '2026-05-29 14:44:00', '2026-05-29 14:51:00', '2026-05-29 19:36:00', '2026-05-29 20:22:00'),
+	(281, 69, 35, 'Te', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-29 14:36:00', '2026-05-29 14:44:00', '2026-05-29 14:51:00', '2026-05-29 19:36:00', '2026-05-29 20:22:00'),
+	(282, 70, 10, 'Bacalao al pil pil', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-29 14:04:00', '2026-05-29 14:12:00', '2026-05-29 14:19:00', '2026-05-29 19:04:00', '2026-05-29 20:41:00'),
+	(283, 70, 11, 'Pulpo a la gallega', 2.00, 16.50, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-29 14:04:00', '2026-05-29 14:12:00', '2026-05-29 14:19:00', '2026-05-29 19:04:00', '2026-05-29 20:41:00'),
+	(284, 70, 13, 'Lasagna boloñesa', 3.00, 11.00, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-29 14:04:00', '2026-05-29 14:12:00', '2026-05-29 14:19:00', '2026-05-29 19:04:00', '2026-05-29 20:41:00'),
+	(285, 70, 19, 'Tiramisu', 3.00, 6.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-29 14:04:00', '2026-05-29 14:12:00', '2026-05-29 14:19:00', '2026-05-29 19:04:00', '2026-05-29 20:41:00'),
+	(286, 70, 21, 'Helado (3 bolas)', 3.00, 5.00, 10.00, 0.00, 15.00, 16.50, 'servido', NULL, '2026-05-29 14:04:00', '2026-05-29 14:12:00', '2026-05-29 14:19:00', '2026-05-29 19:04:00', '2026-05-29 20:41:00'),
+	(287, 70, 24, 'Fanta Naranja', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-29 14:04:00', '2026-05-29 14:12:00', '2026-05-29 14:19:00', '2026-05-29 19:04:00', '2026-05-29 20:41:00'),
+	(288, 71, 2, 'Croquetas caseras (6 ud)', 3.00, 7.00, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-29 15:35:00', '2026-05-29 15:43:00', '2026-05-29 15:50:00', '2026-05-29 20:35:00', '2026-05-29 21:42:00'),
+	(289, 71, 9, 'Lubina al horno', 1.00, 19.50, 10.00, 0.00, 19.50, 21.45, 'servido', NULL, '2026-05-29 15:35:00', '2026-05-29 15:43:00', '2026-05-29 15:50:00', '2026-05-29 20:35:00', '2026-05-29 21:42:00'),
+	(290, 71, 11, 'Pulpo a la gallega', 2.00, 16.50, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-29 15:35:00', '2026-05-29 15:43:00', '2026-05-29 15:50:00', '2026-05-29 20:35:00', '2026-05-29 21:42:00'),
+	(291, 71, 22, 'Coca Cola', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-29 15:35:00', '2026-05-29 15:43:00', '2026-05-29 15:50:00', '2026-05-29 20:35:00', '2026-05-29 21:42:00'),
+	(292, 71, 34, 'Cortado', 2.00, 1.50, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-29 15:35:00', '2026-05-29 15:43:00', '2026-05-29 15:50:00', '2026-05-29 20:35:00', '2026-05-29 21:42:00'),
+	(293, 72, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-29 15:52:00', '2026-05-29 16:00:00', '2026-05-29 16:07:00', '2026-05-29 20:52:00', '2026-05-29 21:53:00'),
+	(294, 72, 8, 'Costillas BBQ', 2.00, 14.50, 10.00, 0.00, 29.00, 31.90, 'servido', NULL, '2026-05-29 15:52:00', '2026-05-29 16:00:00', '2026-05-29 16:07:00', '2026-05-29 20:52:00', '2026-05-29 21:53:00'),
+	(295, 72, 14, 'Penne al pesto', 1.00, 9.50, 10.00, 0.00, 9.50, 10.45, 'servido', NULL, '2026-05-29 15:52:00', '2026-05-29 16:00:00', '2026-05-29 16:07:00', '2026-05-29 20:52:00', '2026-05-29 21:53:00'),
+	(296, 72, 17, 'Pizza Barbacoa', 2.00, 12.00, 10.00, 0.00, 24.00, 26.40, 'servido', NULL, '2026-05-29 15:52:00', '2026-05-29 16:00:00', '2026-05-29 16:07:00', '2026-05-29 20:52:00', '2026-05-29 21:53:00'),
+	(297, 72, 27, 'Cerveza 1/3', 3.00, 3.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-29 15:52:00', '2026-05-29 16:00:00', '2026-05-29 16:07:00', '2026-05-29 20:52:00', '2026-05-29 21:53:00'),
+	(298, 72, 28, 'Cerveza sin alcohol', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-29 15:52:00', '2026-05-29 16:00:00', '2026-05-29 16:07:00', '2026-05-29 20:52:00', '2026-05-29 21:53:00'),
+	(299, 73, 27, 'Cerveza 1/3', 1.00, 3.00, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-29 12:47:00', '2026-05-29 12:55:00', '2026-05-29 13:02:00', '2026-05-29 17:47:00', '2026-05-29 18:18:00'),
+	(300, 73, 33, 'Cafe con leche', 2.00, 1.60, 10.00, 0.00, 3.20, 3.52, 'servido', NULL, '2026-05-29 12:47:00', '2026-05-29 12:55:00', '2026-05-29 13:02:00', '2026-05-29 17:47:00', '2026-05-29 18:18:00'),
+	(301, 73, 34, 'Cortado', 3.00, 1.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-29 12:47:00', '2026-05-29 12:55:00', '2026-05-29 13:02:00', '2026-05-29 17:47:00', '2026-05-29 18:18:00'),
+	(302, 74, 2, 'Croquetas caseras (6 ud)', 3.00, 7.00, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-29 21:31:00', '2026-05-29 21:39:00', '2026-05-29 21:46:00', '2026-05-30 02:31:00', '2026-05-30 03:11:00'),
+	(303, 74, 33, 'Cafe con leche', 3.00, 1.60, 10.00, 0.00, 4.80, 5.28, 'servido', NULL, '2026-05-29 21:31:00', '2026-05-29 21:39:00', '2026-05-29 21:46:00', '2026-05-30 02:31:00', '2026-05-30 03:11:00'),
+	(304, 75, 2, 'Croquetas caseras (6 ud)', 2.00, 7.00, 10.00, 0.00, 14.00, 15.40, 'servido', NULL, '2026-05-29 14:51:00', '2026-05-29 14:59:00', '2026-05-29 15:06:00', '2026-05-29 19:51:00', '2026-05-29 21:06:00'),
+	(305, 75, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-29 14:51:00', '2026-05-29 14:59:00', '2026-05-29 15:06:00', '2026-05-29 19:51:00', '2026-05-29 21:06:00'),
+	(306, 76, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-30 15:41:00', '2026-05-30 15:49:00', '2026-05-30 15:56:00', '2026-05-30 20:41:00', '2026-05-30 21:44:00'),
+	(307, 76, 17, 'Pizza Barbacoa', 2.00, 12.00, 10.00, 0.00, 24.00, 26.40, 'servido', NULL, '2026-05-30 15:41:00', '2026-05-30 15:49:00', '2026-05-30 15:56:00', '2026-05-30 20:41:00', '2026-05-30 21:44:00'),
+	(308, 76, 23, 'Coca Cola Zero', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'servido', NULL, '2026-05-30 15:41:00', '2026-05-30 15:49:00', '2026-05-30 15:56:00', '2026-05-30 20:41:00', '2026-05-30 21:44:00'),
+	(309, 77, 7, 'Pollo asado con patatas', 3.00, 12.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-30 14:02:00', '2026-05-30 14:10:00', '2026-05-30 14:17:00', '2026-05-30 19:02:00', '2026-05-30 20:28:00'),
+	(310, 77, 29, 'Copa vino tinto', 3.00, 3.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-30 14:02:00', '2026-05-30 14:10:00', '2026-05-30 14:17:00', '2026-05-30 19:02:00', '2026-05-30 20:28:00'),
+	(311, 78, 11, 'Pulpo a la gallega', 2.00, 16.50, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-30 20:52:00', '2026-05-30 21:00:00', '2026-05-30 21:07:00', '2026-05-31 01:52:00', '2026-05-31 03:14:00'),
+	(312, 78, 35, 'Te', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-30 20:52:00', '2026-05-30 21:00:00', '2026-05-30 21:07:00', '2026-05-31 01:52:00', '2026-05-31 03:14:00'),
+	(313, 79, 12, 'Spaghetti carbonara', 1.00, 10.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-30 14:14:00', '2026-05-30 14:22:00', '2026-05-30 14:29:00', '2026-05-30 19:14:00', '2026-05-30 19:49:00'),
+	(314, 79, 15, 'Pizza Margarita', 2.00, 9.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-30 14:14:00', '2026-05-30 14:22:00', '2026-05-30 14:29:00', '2026-05-30 19:14:00', '2026-05-30 19:49:00'),
+	(315, 79, 29, 'Copa vino tinto', 1.00, 3.50, 10.00, 0.00, 3.50, 3.85, 'servido', NULL, '2026-05-30 14:14:00', '2026-05-30 14:22:00', '2026-05-30 14:29:00', '2026-05-30 19:14:00', '2026-05-30 19:49:00'),
+	(316, 80, 12, 'Spaghetti carbonara', 3.00, 10.50, 10.00, 0.00, 31.50, 34.65, 'servido', NULL, '2026-05-30 20:15:00', '2026-05-30 20:23:00', '2026-05-30 20:30:00', '2026-05-31 01:15:00', '2026-05-31 02:23:00'),
+	(317, 80, 25, 'Agua mineral', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-30 20:15:00', '2026-05-30 20:23:00', '2026-05-30 20:30:00', '2026-05-31 01:15:00', '2026-05-31 02:23:00'),
+	(318, 81, 2, 'Croquetas caseras (6 ud)', 1.00, 7.00, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-30 15:28:00', '2026-05-30 15:36:00', '2026-05-30 15:43:00', '2026-05-30 20:28:00', '2026-05-30 22:07:00'),
+	(319, 81, 8, 'Costillas BBQ', 3.00, 14.50, 10.00, 0.00, 43.50, 47.85, 'servido', NULL, '2026-05-30 15:28:00', '2026-05-30 15:36:00', '2026-05-30 15:43:00', '2026-05-30 20:28:00', '2026-05-30 22:07:00'),
+	(320, 81, 10, 'Bacalao al pil pil', 3.00, 18.00, 10.00, 0.00, 54.00, 59.40, 'servido', NULL, '2026-05-30 15:28:00', '2026-05-30 15:36:00', '2026-05-30 15:43:00', '2026-05-30 20:28:00', '2026-05-30 22:07:00'),
+	(321, 81, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-30 15:28:00', '2026-05-30 15:36:00', '2026-05-30 15:43:00', '2026-05-30 20:28:00', '2026-05-30 22:07:00'),
+	(322, 81, 27, 'Cerveza 1/3', 1.00, 3.00, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-30 15:28:00', '2026-05-30 15:36:00', '2026-05-30 15:43:00', '2026-05-30 20:28:00', '2026-05-30 22:07:00'),
+	(323, 82, 19, 'Tiramisu', 2.00, 6.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-30 13:05:00', '2026-05-30 13:13:00', '2026-05-30 13:20:00', '2026-05-30 18:05:00', '2026-05-30 18:37:00'),
+	(324, 82, 34, 'Cortado', 3.00, 1.50, 10.00, 0.00, 4.50, 4.95, 'servido', NULL, '2026-05-30 13:05:00', '2026-05-30 13:13:00', '2026-05-30 13:20:00', '2026-05-30 18:05:00', '2026-05-30 18:37:00'),
+	(325, 83, 1, 'Ensalada Cesar', 3.00, 8.50, 10.00, 0.00, 25.50, 28.05, 'servido', NULL, '2026-05-30 22:21:00', '2026-05-30 22:29:00', '2026-05-30 22:36:00', '2026-05-31 03:21:00', '2026-05-31 04:57:00'),
+	(326, 83, 2, 'Croquetas caseras (6 ud)', 1.00, 7.00, 10.00, 0.00, 7.00, 7.70, 'servido', NULL, '2026-05-30 22:21:00', '2026-05-30 22:29:00', '2026-05-30 22:36:00', '2026-05-31 03:21:00', '2026-05-31 04:57:00'),
+	(327, 83, 13, 'Lasagna boloñesa', 3.00, 11.00, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-30 22:21:00', '2026-05-30 22:29:00', '2026-05-30 22:36:00', '2026-05-31 03:21:00', '2026-05-31 04:57:00'),
+	(328, 83, 19, 'Tiramisu', 1.00, 6.00, 10.00, 0.00, 6.00, 6.60, 'servido', NULL, '2026-05-30 22:21:00', '2026-05-30 22:29:00', '2026-05-30 22:36:00', '2026-05-31 03:21:00', '2026-05-31 04:57:00'),
+	(329, 84, 3, 'Tabla de iberico', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-30 14:10:00', '2026-05-30 14:18:00', '2026-05-30 14:25:00', '2026-05-30 19:10:00', '2026-05-30 20:49:00'),
+	(330, 84, 8, 'Costillas BBQ', 2.00, 14.50, 10.00, 0.00, 29.00, 31.90, 'servido', NULL, '2026-05-30 14:10:00', '2026-05-30 14:18:00', '2026-05-30 14:25:00', '2026-05-30 19:10:00', '2026-05-30 20:49:00'),
+	(331, 84, 26, 'Cana Estrella', 1.00, 2.20, 10.00, 0.00, 2.20, 2.42, 'servido', NULL, '2026-05-30 14:10:00', '2026-05-30 14:18:00', '2026-05-30 14:25:00', '2026-05-30 19:10:00', '2026-05-30 20:49:00'),
+	(332, 85, 5, 'Entrecot a la parrilla', 2.00, 18.50, 10.00, 0.00, 37.00, 40.70, 'servido', NULL, '2026-05-30 21:48:00', '2026-05-30 21:56:00', '2026-05-30 22:03:00', '2026-05-31 02:48:00', '2026-05-31 03:46:00'),
+	(333, 85, 8, 'Costillas BBQ', 2.00, 14.50, 10.00, 0.00, 29.00, 31.90, 'servido', NULL, '2026-05-30 21:48:00', '2026-05-30 21:56:00', '2026-05-30 22:03:00', '2026-05-31 02:48:00', '2026-05-31 03:46:00'),
+	(334, 85, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-30 21:48:00', '2026-05-30 21:56:00', '2026-05-30 22:03:00', '2026-05-31 02:48:00', '2026-05-31 03:46:00'),
+	(335, 85, 27, 'Cerveza 1/3', 3.00, 3.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-30 21:48:00', '2026-05-30 21:56:00', '2026-05-30 22:03:00', '2026-05-31 02:48:00', '2026-05-31 03:46:00'),
+	(336, 86, 8, 'Costillas BBQ', 2.00, 14.50, 10.00, 0.00, 29.00, 31.90, 'servido', NULL, '2026-05-30 13:31:00', '2026-05-30 13:39:00', '2026-05-30 13:46:00', '2026-05-30 18:31:00', '2026-05-30 19:32:00'),
+	(337, 86, 18, 'Tarta de queso', 3.00, 5.50, 10.00, 0.00, 16.50, 18.15, 'servido', NULL, '2026-05-30 13:31:00', '2026-05-30 13:39:00', '2026-05-30 13:46:00', '2026-05-30 18:31:00', '2026-05-30 19:32:00'),
+	(338, 86, 22, 'Coca Cola', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-30 13:31:00', '2026-05-30 13:39:00', '2026-05-30 13:46:00', '2026-05-30 18:31:00', '2026-05-30 19:32:00'),
+	(339, 87, 1, 'Ensalada Cesar', 1.00, 8.50, 10.00, 0.00, 8.50, 9.35, 'servido', NULL, '2026-05-30 14:04:00', '2026-05-30 14:12:00', '2026-05-30 14:19:00', '2026-05-30 19:04:00', '2026-05-30 20:36:00'),
+	(340, 87, 2, 'Croquetas caseras (6 ud)', 3.00, 7.00, 10.00, 0.00, 21.00, 23.10, 'servido', NULL, '2026-05-30 14:04:00', '2026-05-30 14:12:00', '2026-05-30 14:19:00', '2026-05-30 19:04:00', '2026-05-30 20:36:00'),
+	(341, 87, 8, 'Costillas BBQ', 3.00, 14.50, 10.00, 0.00, 43.50, 47.85, 'servido', NULL, '2026-05-30 14:04:00', '2026-05-30 14:12:00', '2026-05-30 14:19:00', '2026-05-30 19:04:00', '2026-05-30 20:36:00'),
+	(342, 87, 11, 'Pulpo a la gallega', 3.00, 16.50, 10.00, 0.00, 49.50, 54.45, 'servido', NULL, '2026-05-30 14:04:00', '2026-05-30 14:12:00', '2026-05-30 14:19:00', '2026-05-30 19:04:00', '2026-05-30 20:36:00'),
+	(343, 87, 20, 'Flan casero', 2.00, 4.50, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-30 14:04:00', '2026-05-30 14:12:00', '2026-05-30 14:19:00', '2026-05-30 19:04:00', '2026-05-30 20:36:00'),
+	(344, 87, 34, 'Cortado', 2.00, 1.50, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-30 14:04:00', '2026-05-30 14:12:00', '2026-05-30 14:19:00', '2026-05-30 19:04:00', '2026-05-30 20:36:00'),
+	(345, 88, 11, 'Pulpo a la gallega', 2.00, 16.50, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-30 13:16:00', '2026-05-30 13:24:00', '2026-05-30 13:31:00', '2026-05-30 18:16:00', '2026-05-30 19:40:00'),
+	(346, 88, 23, 'Coca Cola Zero', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-30 13:16:00', '2026-05-30 13:24:00', '2026-05-30 13:31:00', '2026-05-30 18:16:00', '2026-05-30 19:40:00'),
+	(347, 88, 33, 'Cafe con leche', 1.00, 1.60, 10.00, 0.00, 1.60, 1.76, 'servido', NULL, '2026-05-30 13:16:00', '2026-05-30 13:24:00', '2026-05-30 13:31:00', '2026-05-30 18:16:00', '2026-05-30 19:40:00'),
+	(348, 88, 34, 'Cortado', 2.00, 1.50, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-30 13:16:00', '2026-05-30 13:24:00', '2026-05-30 13:31:00', '2026-05-30 18:16:00', '2026-05-30 19:40:00'),
+	(349, 89, 5, 'Entrecot a la parrilla', 1.00, 18.50, 10.00, 0.00, 18.50, 20.35, 'servido', NULL, '2026-05-30 13:55:00', '2026-05-30 14:03:00', '2026-05-30 14:10:00', '2026-05-30 18:55:00', '2026-05-30 19:39:00'),
+	(350, 89, 6, 'Solomillo al pimienta', 3.00, 22.00, 10.00, 0.00, 66.00, 72.60, 'servido', NULL, '2026-05-30 13:55:00', '2026-05-30 14:03:00', '2026-05-30 14:10:00', '2026-05-30 18:55:00', '2026-05-30 19:39:00'),
+	(351, 89, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-30 13:55:00', '2026-05-30 14:03:00', '2026-05-30 14:10:00', '2026-05-30 18:55:00', '2026-05-30 19:39:00'),
+	(352, 89, 10, 'Bacalao al pil pil', 3.00, 18.00, 10.00, 0.00, 54.00, 59.40, 'servido', NULL, '2026-05-30 13:55:00', '2026-05-30 14:03:00', '2026-05-30 14:10:00', '2026-05-30 18:55:00', '2026-05-30 19:39:00'),
+	(353, 89, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-30 13:55:00', '2026-05-30 14:03:00', '2026-05-30 14:10:00', '2026-05-30 18:55:00', '2026-05-30 19:39:00'),
+	(354, 89, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-30 13:55:00', '2026-05-30 14:03:00', '2026-05-30 14:10:00', '2026-05-30 18:55:00', '2026-05-30 19:39:00'),
+	(355, 90, 22, 'Coca Cola', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-30 23:52:00', '2026-05-31 00:00:00', '2026-05-31 00:07:00', '2026-05-31 04:52:00', '2026-05-31 06:23:00'),
+	(356, 90, 27, 'Cerveza 1/3', 2.00, 3.00, 10.00, 0.00, 6.00, 6.60, 'servido', NULL, '2026-05-30 23:52:00', '2026-05-31 00:00:00', '2026-05-31 00:07:00', '2026-05-31 04:52:00', '2026-05-31 06:23:00'),
+	(357, 90, 29, 'Copa vino tinto', 3.00, 3.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-30 23:52:00', '2026-05-31 00:00:00', '2026-05-31 00:07:00', '2026-05-31 04:52:00', '2026-05-31 06:23:00'),
+	(358, 90, 35, 'Te', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-30 23:52:00', '2026-05-31 00:00:00', '2026-05-31 00:07:00', '2026-05-31 04:52:00', '2026-05-31 06:23:00'),
+	(359, 91, 7, 'Pollo asado con patatas', 3.00, 12.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-31 11:57:38', '2026-05-31 12:05:38', '2026-05-31 12:12:38', '2026-05-31 16:57:38', '2026-05-31 17:36:38'),
+	(360, 91, 12, 'Spaghetti carbonara', 3.00, 10.50, 10.00, 0.00, 31.50, 34.65, 'servido', NULL, '2026-05-31 11:57:38', '2026-05-31 12:05:38', '2026-05-31 12:12:38', '2026-05-31 16:57:38', '2026-05-31 17:36:38'),
+	(361, 91, 15, 'Pizza Margarita', 1.00, 9.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-31 11:57:38', '2026-05-31 12:05:38', '2026-05-31 12:12:38', '2026-05-31 16:57:38', '2026-05-31 17:36:38'),
+	(362, 91, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-31 11:57:38', '2026-05-31 12:05:38', '2026-05-31 12:12:38', '2026-05-31 16:57:38', '2026-05-31 17:36:38'),
+	(363, 92, 20, 'Flan casero', 3.00, 4.50, 10.00, 0.00, 13.50, 14.85, 'servido', NULL, '2026-05-31 13:04:38', '2026-05-31 13:12:38', '2026-05-31 13:19:38', '2026-05-31 18:04:38', '2026-05-31 18:17:38'),
+	(364, 92, 29, 'Copa vino tinto', 3.00, 3.50, 10.00, 0.00, 10.50, 11.55, 'servido', NULL, '2026-05-31 13:04:38', '2026-05-31 13:12:38', '2026-05-31 13:19:38', '2026-05-31 18:04:38', '2026-05-31 18:17:38'),
+	(365, 92, 34, 'Cortado', 2.00, 1.50, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-31 13:04:38', '2026-05-31 13:12:38', '2026-05-31 13:19:38', '2026-05-31 18:04:38', '2026-05-31 18:17:38'),
+	(366, 92, 35, 'Te', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-31 13:04:38', '2026-05-31 13:12:38', '2026-05-31 13:19:38', '2026-05-31 18:04:38', '2026-05-31 18:17:38'),
+	(367, 93, 3, 'Tabla de iberico', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-31 13:06:38', '2026-05-31 13:14:38', '2026-05-31 13:21:38', '2026-05-31 18:06:38', '2026-05-31 18:14:38'),
+	(368, 93, 14, 'Penne al pesto', 1.00, 9.50, 10.00, 0.00, 9.50, 10.45, 'servido', NULL, '2026-05-31 13:06:38', '2026-05-31 13:14:38', '2026-05-31 13:21:38', '2026-05-31 18:06:38', '2026-05-31 18:14:38'),
+	(369, 93, 19, 'Tiramisu', 1.00, 6.00, 10.00, 0.00, 6.00, 6.60, 'servido', NULL, '2026-05-31 13:06:38', '2026-05-31 13:14:38', '2026-05-31 13:21:38', '2026-05-31 18:06:38', '2026-05-31 18:14:38'),
+	(370, 93, 23, 'Coca Cola Zero', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-31 13:06:38', '2026-05-31 13:14:38', '2026-05-31 13:21:38', '2026-05-31 18:06:38', '2026-05-31 18:14:38'),
+	(371, 93, 34, 'Cortado', 2.00, 1.50, 10.00, 0.00, 3.00, 3.30, 'servido', NULL, '2026-05-31 13:06:38', '2026-05-31 13:14:38', '2026-05-31 13:21:38', '2026-05-31 18:06:38', '2026-05-31 18:14:38'),
+	(372, 94, 8, 'Costillas BBQ', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'servido', NULL, '2026-05-31 11:25:38', '2026-05-31 11:33:38', '2026-05-31 11:40:38', '2026-05-31 16:25:38', '2026-05-31 17:53:38'),
+	(373, 94, 13, 'Lasagna boloñesa', 2.00, 11.00, 10.00, 0.00, 22.00, 24.20, 'servido', NULL, '2026-05-31 11:25:38', '2026-05-31 11:33:38', '2026-05-31 11:40:38', '2026-05-31 16:25:38', '2026-05-31 17:53:38'),
+	(374, 94, 15, 'Pizza Margarita', 2.00, 9.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-31 11:25:38', '2026-05-31 11:33:38', '2026-05-31 11:40:38', '2026-05-31 16:25:38', '2026-05-31 17:53:38'),
+	(375, 94, 25, 'Agua mineral', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-31 11:25:38', '2026-05-31 11:33:38', '2026-05-31 11:40:38', '2026-05-31 16:25:38', '2026-05-31 17:53:38'),
+	(376, 94, 31, 'Botella Rioja Crianza', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-31 11:25:38', '2026-05-31 11:33:38', '2026-05-31 11:40:38', '2026-05-31 16:25:38', '2026-05-31 17:53:38'),
+	(377, 94, 32, 'Cafe solo', 2.00, 1.40, 10.00, 0.00, 2.80, 3.08, 'servido', NULL, '2026-05-31 11:25:38', '2026-05-31 11:33:38', '2026-05-31 11:40:38', '2026-05-31 16:25:38', '2026-05-31 17:53:38'),
+	(378, 95, 8, 'Costillas BBQ', 3.00, 14.50, 10.00, 0.00, 43.50, 47.85, 'servido', NULL, '2026-05-31 11:50:00', '2026-05-31 11:58:00', '2026-05-31 12:05:00', '2026-05-31 16:50:00', '2026-05-31 17:55:00'),
+	(379, 95, 18, 'Tarta de queso', 1.00, 5.50, 10.00, 0.00, 5.50, 6.05, 'servido', NULL, '2026-05-31 11:50:00', '2026-05-31 11:58:00', '2026-05-31 12:05:00', '2026-05-31 16:50:00', '2026-05-31 17:55:00'),
+	(380, 96, 13, 'Lasagna boloñesa', 2.00, 11.00, 10.00, 0.00, 22.00, 24.20, 'servido', NULL, '2026-05-31 12:02:38', '2026-05-31 12:10:38', '2026-05-31 12:17:38', '2026-05-31 17:02:38', '2026-05-31 17:54:38'),
+	(381, 96, 35, 'Te', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'servido', NULL, '2026-05-31 12:02:38', '2026-05-31 12:10:38', '2026-05-31 12:17:38', '2026-05-31 17:02:38', '2026-05-31 17:54:38'),
+	(382, 97, 12, 'Spaghetti carbonara', 3.00, 10.50, 10.00, 0.00, 31.50, 34.65, 'servido', NULL, '2026-05-31 11:37:38', '2026-05-31 11:45:38', '2026-05-31 11:52:38', '2026-05-31 16:37:38', '2026-05-31 18:03:38'),
+	(383, 97, 13, 'Lasagna boloñesa', 3.00, 11.00, 10.00, 0.00, 33.00, 36.30, 'servido', NULL, '2026-05-31 11:37:38', '2026-05-31 11:45:38', '2026-05-31 11:52:38', '2026-05-31 16:37:38', '2026-05-31 18:03:38'),
+	(384, 97, 15, 'Pizza Margarita', 2.00, 9.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-31 11:37:38', '2026-05-31 11:45:38', '2026-05-31 11:52:38', '2026-05-31 16:37:38', '2026-05-31 18:03:38'),
+	(385, 97, 16, 'Pizza Cuatro Quesos', 3.00, 11.50, 10.00, 0.00, 34.50, 37.95, 'servido', NULL, '2026-05-31 11:37:38', '2026-05-31 11:45:38', '2026-05-31 11:52:38', '2026-05-31 16:37:38', '2026-05-31 18:03:38'),
+	(386, 97, 28, 'Cerveza sin alcohol', 3.00, 2.50, 10.00, 0.00, 7.50, 8.25, 'servido', NULL, '2026-05-31 11:37:38', '2026-05-31 11:45:38', '2026-05-31 11:52:38', '2026-05-31 16:37:38', '2026-05-31 18:03:38'),
+	(387, 97, 31, 'Botella Rioja Crianza', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-31 11:37:38', '2026-05-31 11:45:38', '2026-05-31 11:52:38', '2026-05-31 16:37:38', '2026-05-31 18:03:38'),
+	(388, 98, 10, 'Bacalao al pil pil', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'servido', NULL, '2026-05-31 12:02:38', '2026-05-31 12:10:38', '2026-05-31 12:17:38', '2026-05-31 17:02:38', '2026-05-31 17:38:38'),
+	(389, 98, 15, 'Pizza Margarita', 1.00, 9.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-31 12:02:38', '2026-05-31 12:10:38', '2026-05-31 12:17:38', '2026-05-31 17:02:38', '2026-05-31 17:38:38'),
+	(390, 98, 18, 'Tarta de queso', 2.00, 5.50, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-31 12:02:38', '2026-05-31 12:10:38', '2026-05-31 12:17:38', '2026-05-31 17:02:38', '2026-05-31 17:38:38'),
+	(391, 98, 19, 'Tiramisu', 2.00, 6.00, 10.00, 0.00, 12.00, 13.20, 'servido', NULL, '2026-05-31 12:02:38', '2026-05-31 12:10:38', '2026-05-31 12:17:38', '2026-05-31 17:02:38', '2026-05-31 17:38:38'),
+	(392, 98, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-31 12:02:38', '2026-05-31 12:10:38', '2026-05-31 12:17:38', '2026-05-31 17:02:38', '2026-05-31 17:38:38'),
+	(393, 99, 3, 'Tabla de iberico', 2.00, 14.50, 10.00, 0.00, 29.00, 31.90, 'servido', NULL, '2026-05-31 12:36:38', '2026-05-31 12:44:38', '2026-05-31 12:51:38', '2026-05-31 17:36:38', '2026-05-31 18:17:38'),
+	(394, 99, 10, 'Bacalao al pil pil', 3.00, 18.00, 10.00, 0.00, 54.00, 59.40, 'servido', NULL, '2026-05-31 12:36:38', '2026-05-31 12:44:38', '2026-05-31 12:51:38', '2026-05-31 17:36:38', '2026-05-31 18:17:38'),
+	(395, 99, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-31 12:36:38', '2026-05-31 12:44:38', '2026-05-31 12:51:38', '2026-05-31 17:36:38', '2026-05-31 18:17:38'),
+	(396, 99, 25, 'Agua mineral', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-31 12:36:38', '2026-05-31 12:44:38', '2026-05-31 12:51:38', '2026-05-31 17:36:38', '2026-05-31 18:17:38'),
+	(397, 99, 27, 'Cerveza 1/3', 3.00, 3.00, 10.00, 0.00, 9.00, 9.90, 'servido', NULL, '2026-05-31 12:36:38', '2026-05-31 12:44:38', '2026-05-31 12:51:38', '2026-05-31 17:36:38', '2026-05-31 18:17:38'),
+	(398, 100, 13, 'Lasagna boloñesa', 1.00, 11.00, 10.00, 0.00, 11.00, 12.10, 'servido', NULL, '2026-05-31 11:05:00', '2026-05-31 11:13:00', '2026-05-31 11:20:00', '2026-05-31 16:05:00', '2026-05-31 16:39:00'),
+	(399, 100, 32, 'Cafe solo', 3.00, 1.40, 10.00, 0.00, 4.20, 4.62, 'servido', NULL, '2026-05-31 11:05:00', '2026-05-31 11:13:00', '2026-05-31 11:20:00', '2026-05-31 16:05:00', '2026-05-31 16:39:00'),
+	(400, 100, 35, 'Te', 3.00, 1.80, 10.00, 0.00, 5.40, 5.94, 'servido', NULL, '2026-05-31 11:05:00', '2026-05-31 11:13:00', '2026-05-31 11:20:00', '2026-05-31 16:05:00', '2026-05-31 16:39:00'),
+	(401, 101, 10, 'Bacalao al pil pil', 1.00, 18.00, 10.00, 0.00, 18.00, 19.80, 'servido', NULL, '2026-05-31 13:03:38', '2026-05-31 13:11:38', '2026-05-31 13:18:38', '2026-05-31 18:03:38', '2026-05-31 18:14:38'),
+	(402, 101, 16, 'Pizza Cuatro Quesos', 1.00, 11.50, 10.00, 0.00, 11.50, 12.65, 'servido', NULL, '2026-05-31 13:03:38', '2026-05-31 13:11:38', '2026-05-31 13:18:38', '2026-05-31 18:03:38', '2026-05-31 18:14:38'),
+	(403, 101, 21, 'Helado (3 bolas)', 2.00, 5.00, 10.00, 0.00, 10.00, 11.00, 'servido', NULL, '2026-05-31 13:03:38', '2026-05-31 13:11:38', '2026-05-31 13:18:38', '2026-05-31 18:03:38', '2026-05-31 18:14:38'),
+	(404, 101, 22, 'Coca Cola', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-31 13:03:38', '2026-05-31 13:11:38', '2026-05-31 13:18:38', '2026-05-31 18:03:38', '2026-05-31 18:14:38'),
+	(405, 101, 23, 'Coca Cola Zero', 2.00, 2.50, 10.00, 0.00, 5.00, 5.50, 'servido', NULL, '2026-05-31 13:03:38', '2026-05-31 13:11:38', '2026-05-31 13:18:38', '2026-05-31 18:03:38', '2026-05-31 18:14:38'),
+	(406, 101, 35, 'Te', 1.00, 1.80, 10.00, 0.00, 1.80, 1.98, 'servido', NULL, '2026-05-31 13:03:38', '2026-05-31 13:11:38', '2026-05-31 13:18:38', '2026-05-31 18:03:38', '2026-05-31 18:14:38'),
+	(407, 102, 5, 'Entrecot a la parrilla', 1.00, 18.50, 10.00, 0.00, 18.50, 20.35, 'preparando', NULL, '2026-05-31 12:16:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(408, 102, 10, 'Bacalao al pil pil', 1.00, 18.00, 10.00, 0.00, 18.00, 19.80, 'pendiente', NULL, '2026-05-31 12:16:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(409, 102, 21, 'Helado (3 bolas)', 2.00, 5.00, 10.00, 0.00, 10.00, 11.00, 'preparando', NULL, '2026-05-31 12:16:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(410, 102, 27, 'Cerveza 1/3', 1.00, 3.00, 10.00, 0.00, 3.00, 3.30, 'preparando', NULL, '2026-05-31 12:16:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(411, 103, 5, 'Entrecot a la parrilla', 2.00, 18.50, 10.00, 0.00, 37.00, 40.70, 'preparando', NULL, '2026-05-31 12:57:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(412, 103, 6, 'Solomillo al pimienta', 2.00, 22.00, 10.00, 0.00, 44.00, 48.40, 'pendiente', NULL, '2026-05-31 12:57:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(413, 103, 25, 'Agua mineral', 2.00, 1.80, 10.00, 0.00, 3.60, 3.96, 'pendiente', NULL, '2026-05-31 12:57:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(414, 104, 10, 'Bacalao al pil pil', 2.00, 18.00, 10.00, 0.00, 36.00, 39.60, 'pendiente', NULL, '2026-05-31 12:09:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(415, 104, 21, 'Helado (3 bolas)', 1.00, 5.00, 10.00, 0.00, 5.00, 5.50, 'preparando', NULL, '2026-05-31 12:09:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(416, 104, 22, 'Coca Cola', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'enviado', NULL, '2026-05-31 12:09:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(417, 104, 23, 'Coca Cola Zero', 1.00, 2.50, 10.00, 0.00, 2.50, 2.75, 'pendiente', NULL, '2026-05-31 12:09:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(418, 105, 3, 'Tabla de iberico', 1.00, 14.50, 10.00, 0.00, 14.50, 15.95, 'preparando', NULL, '2026-05-31 12:08:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(419, 105, 11, 'Pulpo a la gallega', 1.00, 16.50, 10.00, 0.00, 16.50, 18.15, 'pendiente', NULL, '2026-05-31 12:08:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(420, 105, 20, 'Flan casero', 2.00, 4.50, 10.00, 0.00, 9.00, 9.90, 'enviado', NULL, '2026-05-31 12:08:38', NULL, NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38');
+
+-- Volcando estructura para tabla tpv_hosteleria.empresa
+CREATE TABLE IF NOT EXISTS `empresa` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `razon_social` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `nif_cif` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direccion` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `localidad` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `provincia` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `codigo_postal` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `pais` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Espana',
+  `telefono` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `web` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `logo` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `moneda` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'EUR',
+  `simbolo_moneda` varchar(5) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'EUR',
+  `posicion_simbolo` enum('antes','despues') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'despues',
+  `separador_decimales` varchar(2) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ',',
+  `separador_miles` varchar(2) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '.',
+  `num_decimales` tinyint unsigned NOT NULL DEFAULT '2',
+  `iva_general` decimal(5,2) NOT NULL DEFAULT '21.00',
+  `iva_reducido` decimal(5,2) NOT NULL DEFAULT '10.00',
+  `iva_superreducido` decimal(5,2) NOT NULL DEFAULT '4.00',
+  `verifactu_activo` tinyint(1) NOT NULL DEFAULT '0',
+  `ticketbai_activo` tinyint(1) NOT NULL DEFAULT '0',
+  `certificado_digital` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `formato_ticket` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '80mm',
+  `pie_ticket` text COLLATE utf8mb4_unicode_ci,
+  `cabecera_ticket` text COLLATE utf8mb4_unicode_ci,
+  `zona_horaria` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Europe/Madrid',
+  `cobrar_servicio` tinyint(1) NOT NULL DEFAULT '0',
+  `porcentaje_servicio` decimal(5,2) NOT NULL DEFAULT '0.00',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.empresa: ~0 rows (aproximadamente)
+DELETE FROM `empresa`;
+INSERT INTO `empresa` (`id`, `nombre`, `razon_social`, `nif_cif`, `direccion`, `localidad`, `provincia`, `codigo_postal`, `pais`, `telefono`, `email`, `web`, `logo`, `moneda`, `simbolo_moneda`, `posicion_simbolo`, `separador_decimales`, `separador_miles`, `num_decimales`, `iva_general`, `iva_reducido`, `iva_superreducido`, `verifactu_activo`, `ticketbai_activo`, `certificado_digital`, `formato_ticket`, `pie_ticket`, `cabecera_ticket`, `zona_horaria`, `cobrar_servicio`, `porcentaje_servicio`, `created_at`, `updated_at`) VALUES
+	(1, 'Restaurante Demo', 'Restaurante Demo S.L.', 'B12345678', 'Calle Mayor 1', 'Madrid', 'Madrid', '28001', 'Espana', '+34 910 000 000', 'info@restaurante-demo.es', 'https://restaurante-demo.es', NULL, 'PEN', 'S/', 'antes', '.', ',', 2, 18.00, 10.00, 4.00, 0, 0, NULL, '80mm', 'Gracias por su visita', 'BIENVENIDOS', 'Europe/Madrid', 0, 0.00, '2026-05-31 18:21:22', '2026-05-31 18:22:25');
+
+-- Volcando estructura para tabla tpv_hosteleria.failed_jobs
+CREATE TABLE IF NOT EXISTS `failed_jobs` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `uuid` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `connection` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `exception` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.failed_jobs: ~0 rows (aproximadamente)
+DELETE FROM `failed_jobs`;
+
+-- Volcando estructura para tabla tpv_hosteleria.jobs
+CREATE TABLE IF NOT EXISTS `jobs` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `queue` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `attempts` tinyint unsigned NOT NULL,
+  `reserved_at` int unsigned DEFAULT NULL,
+  `available_at` int unsigned NOT NULL,
+  `created_at` int unsigned NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `jobs_queue_index` (`queue`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.jobs: ~0 rows (aproximadamente)
+DELETE FROM `jobs`;
+
+-- Volcando estructura para tabla tpv_hosteleria.job_batches
+CREATE TABLE IF NOT EXISTS `job_batches` (
+  `id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `total_jobs` int NOT NULL,
+  `pending_jobs` int NOT NULL,
+  `failed_jobs` int NOT NULL,
+  `failed_job_ids` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `options` mediumtext COLLATE utf8mb4_unicode_ci,
+  `cancelled_at` int DEFAULT NULL,
+  `created_at` int NOT NULL,
+  `finished_at` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.job_batches: ~0 rows (aproximadamente)
+DELETE FROM `job_batches`;
+
+-- Volcando estructura para tabla tpv_hosteleria.mesas
+CREATE TABLE IF NOT EXISTS `mesas` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `salon_id` bigint unsigned NOT NULL,
+  `numero` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `capacidad` tinyint unsigned NOT NULL DEFAULT '4',
+  `estado` enum('libre','ocupada','reservada','cuenta','fuera_servicio') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'libre',
+  `pos_x` int NOT NULL DEFAULT '0',
+  `pos_y` int NOT NULL DEFAULT '0',
+  `forma` enum('rectangulo','circulo','cuadrado') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'rectangulo',
+  `activa` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `mesas_salon_id_numero_unique` (`salon_id`,`numero`),
+  CONSTRAINT `mesas_salon_id_foreign` FOREIGN KEY (`salon_id`) REFERENCES `salones` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.mesas: ~20 rows (aproximadamente)
+DELETE FROM `mesas`;
+INSERT INTO `mesas` (`id`, `salon_id`, `numero`, `nombre`, `capacidad`, `estado`, `pos_x`, `pos_y`, `forma`, `activa`, `created_at`, `updated_at`) VALUES
+	(1, 1, '1', 'Mesa 1', 5, 'ocupada', 20, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(2, 1, '2', 'Mesa 2', 5, 'ocupada', 140, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(3, 1, '3', 'Mesa 3', 6, 'ocupada', 260, 20, 'circulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(4, 1, '4', 'Mesa 4', 4, 'ocupada', 380, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(5, 1, '5', 'Mesa 5', 2, 'reservada', 20, 130, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(6, 1, '6', 'Mesa 6', 5, 'reservada', 140, 130, 'circulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(7, 1, '7', 'Mesa 7', 4, 'reservada', 260, 130, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(8, 1, '8', 'Mesa 8', 2, 'cuenta', 380, 130, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(9, 2, '1', 'Mesa 1', 2, 'cuenta', 20, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(10, 2, '2', 'Mesa 2', 3, 'libre', 140, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(11, 2, '3', 'Mesa 3', 5, 'libre', 260, 20, 'circulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(12, 2, '4', 'Mesa 4', 4, 'libre', 380, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(13, 2, '5', 'Mesa 5', 5, 'libre', 20, 130, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(14, 2, '6', 'Mesa 6', 5, 'libre', 140, 130, 'circulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(15, 3, '1', 'Mesa 1', 3, 'libre', 20, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(16, 3, '2', 'Mesa 2', 3, 'libre', 140, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(17, 3, '3', 'Mesa 3', 3, 'libre', 260, 20, 'circulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(18, 3, '4', 'Mesa 4', 2, 'libre', 380, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(19, 4, '1', 'Mesa 1', 4, 'libre', 20, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(20, 4, '2', 'Mesa 2', 5, 'libre', 140, 20, 'rectangulo', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36');
+
+-- Volcando estructura para tabla tpv_hosteleria.migrations
+CREATE TABLE IF NOT EXISTS `migrations` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `migration` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `batch` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.migrations: ~16 rows (aproximadamente)
+DELETE FROM `migrations`;
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
+	(1, '0001_01_01_000000_create_users_table', 1),
+	(2, '0001_01_01_000001_create_cache_table', 1),
+	(3, '0001_01_01_000002_create_jobs_table', 1),
+	(4, '2026_01_01_100000_create_empresa_table', 1),
+	(5, '2026_01_01_100100_create_salones_table', 1),
+	(6, '2026_01_01_100200_create_mesas_table', 1),
+	(7, '2026_01_01_100300_create_categorias_table', 1),
+	(8, '2026_01_01_100400_create_proveedores_table', 1),
+	(9, '2026_01_01_100500_create_productos_table', 1),
+	(10, '2026_01_01_100600_create_clientes_table', 1),
+	(11, '2026_01_01_100700_create_cajas_table', 1),
+	(12, '2026_01_01_100800_create_comandas_table', 1),
+	(13, '2026_01_01_100900_create_movimientos_stock_table', 1),
+	(14, '2026_01_01_101000_create_reservas_table', 1),
+	(15, '2026_01_01_101100_create_backups_table', 1),
+	(16, '2026_05_14_120000_add_posicion_simbolo_to_empresa_table', 1);
+
+-- Volcando estructura para tabla tpv_hosteleria.movimientos_caja
+CREATE TABLE IF NOT EXISTS `movimientos_caja` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `caja_id` bigint unsigned NOT NULL,
+  `user_id` bigint unsigned NOT NULL,
+  `tipo` enum('entrada','salida') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'entrada',
+  `concepto` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `importe` decimal(12,2) NOT NULL,
+  `metodo_pago` enum('efectivo','tarjeta','transferencia','bizum','otro') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'efectivo',
+  `observaciones` text COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `movimientos_caja_caja_id_foreign` (`caja_id`),
+  KEY `movimientos_caja_user_id_foreign` (`user_id`),
+  CONSTRAINT `movimientos_caja_caja_id_foreign` FOREIGN KEY (`caja_id`) REFERENCES `cajas` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `movimientos_caja_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.movimientos_caja: ~10 rows (aproximadamente)
+DELETE FROM `movimientos_caja`;
+INSERT INTO `movimientos_caja` (`id`, `caja_id`, `user_id`, `tipo`, `concepto`, `importe`, `metodo_pago`, `observaciones`, `created_at`, `updated_at`) VALUES
+	(1, 1, 2, 'entrada', 'Cambio caja', 156.00, 'efectivo', NULL, '2026-05-22 21:47:00', '2026-05-22 21:47:00'),
+	(2, 8, 2, 'entrada', 'Aporte propietario', 204.00, 'efectivo', NULL, '2026-05-29 16:02:00', '2026-05-29 16:02:00'),
+	(3, 10, 1, 'salida', 'Compra panaderia', 66.00, 'efectivo', NULL, '2026-05-31 14:41:00', '2026-05-31 14:41:00'),
+	(4, 4, 3, 'salida', 'Pago proveedor frutas', 159.00, 'efectivo', NULL, '2026-05-25 19:24:00', '2026-05-25 19:24:00'),
+	(5, 7, 3, 'salida', 'Propina personal', 32.00, 'efectivo', NULL, '2026-05-28 20:36:00', '2026-05-28 20:36:00'),
+	(6, 2, 1, 'salida', 'Material limpieza', 40.00, 'tarjeta', NULL, '2026-05-23 18:04:00', '2026-05-23 18:04:00'),
+	(7, 9, 3, 'entrada', 'Devolucion proveedor', 86.00, 'efectivo', NULL, '2026-05-30 15:19:00', '2026-05-30 15:19:00'),
+	(8, 5, 3, 'salida', 'Pago tarjeta restaurante', 117.00, 'efectivo', NULL, '2026-05-26 19:36:00', '2026-05-26 19:36:00'),
+	(9, 10, 2, 'salida', 'Vale empleado', 35.00, 'tarjeta', NULL, '2026-05-31 23:27:00', '2026-05-31 23:27:00'),
+	(10, 10, 1, 'entrada', 'Cobro extraordinario', 94.00, 'efectivo', NULL, '2026-05-31 22:01:00', '2026-05-31 22:01:00');
+
+-- Volcando estructura para tabla tpv_hosteleria.movimientos_stock
+CREATE TABLE IF NOT EXISTS `movimientos_stock` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `producto_id` bigint unsigned NOT NULL,
+  `user_id` bigint unsigned DEFAULT NULL,
+  `tipo` enum('entrada','salida','merma','ajuste','venta') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'entrada',
+  `cantidad` decimal(10,2) NOT NULL,
+  `stock_anterior` decimal(10,2) NOT NULL,
+  `stock_actual` decimal(10,2) NOT NULL,
+  `coste_unitario` decimal(10,2) DEFAULT NULL,
+  `referencia` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `observaciones` text COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `movimientos_stock_producto_id_foreign` (`producto_id`),
+  KEY `movimientos_stock_user_id_foreign` (`user_id`),
+  CONSTRAINT `movimientos_stock_producto_id_foreign` FOREIGN KEY (`producto_id`) REFERENCES `productos` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `movimientos_stock_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.movimientos_stock: ~10 rows (aproximadamente)
+DELETE FROM `movimientos_stock`;
+INSERT INTO `movimientos_stock` (`id`, `producto_id`, `user_id`, `tipo`, `cantidad`, `stock_anterior`, `stock_actual`, `coste_unitario`, `referencia`, `observaciones`, `created_at`, `updated_at`) VALUES
+	(1, 9, 1, 'ajuste', 48.00, 78.00, 30.00, 6.83, 'ALB-7636', 'Movimiento ajuste demo', '2026-05-16 17:21:38', '2026-05-16 17:21:38'),
+	(2, 10, 2, 'merma', 23.00, 18.00, 0.00, 6.30, 'ALB-2719', 'Movimiento merma demo', '2026-05-16 10:21:38', '2026-05-16 10:21:38'),
+	(3, 3, 1, 'entrada', 32.00, 0.00, 32.00, 5.08, 'ALB-2432', 'Movimiento entrada demo', '2026-05-26 08:21:38', '2026-05-26 08:21:38'),
+	(4, 4, 1, 'merma', 13.00, 2.00, 0.00, 1.93, 'ALB-9781', 'Movimiento merma demo', '2026-05-22 21:21:38', '2026-05-22 21:21:38'),
+	(5, 3, 1, 'entrada', 14.00, 0.00, 14.00, 5.08, 'ALB-6602', 'Movimiento entrada demo', '2026-05-28 04:21:38', '2026-05-28 04:21:38'),
+	(6, 2, 1, 'salida', 10.00, 3.00, 0.00, 2.45, 'ALB-7245', 'Movimiento salida demo', '2026-05-22 02:21:38', '2026-05-22 02:21:38'),
+	(7, 8, 2, 'ajuste', 41.00, 30.00, 0.00, 5.08, 'ALB-2231', 'Movimiento ajuste demo', '2026-05-29 03:21:38', '2026-05-29 03:21:38'),
+	(8, 9, 2, 'entrada', 47.00, 78.00, 125.00, 6.83, 'ALB-3855', 'Movimiento entrada demo', '2026-05-17 15:21:38', '2026-05-17 15:21:38'),
+	(9, 1, 2, 'salida', 36.00, 2.00, 0.00, 2.98, 'ALB-4419', 'Movimiento salida demo', '2026-05-16 00:21:38', '2026-05-16 00:21:38'),
+	(10, 6, 1, 'entrada', 11.00, 97.00, 108.00, 7.70, 'ALB-7678', 'Movimiento entrada demo', '2026-05-31 02:21:38', '2026-05-31 02:21:38');
+
+-- Volcando estructura para tabla tpv_hosteleria.password_reset_tokens
+CREATE TABLE IF NOT EXISTS `password_reset_tokens` (
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.password_reset_tokens: ~0 rows (aproximadamente)
+DELETE FROM `password_reset_tokens`;
+
+-- Volcando estructura para tabla tpv_hosteleria.productos
+CREATE TABLE IF NOT EXISTS `productos` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `categoria_id` bigint unsigned NOT NULL,
+  `proveedor_id` bigint unsigned DEFAULT NULL,
+  `codigo` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `codigo_barras` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descripcion` text COLLATE utf8mb4_unicode_ci,
+  `imagen` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `precio` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `precio_compra` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `iva` decimal(5,2) NOT NULL DEFAULT '10.00',
+  `controla_stock` tinyint(1) NOT NULL DEFAULT '0',
+  `stock` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `stock_minimo` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `unidad_medida` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'ud',
+  `enviar_cocina` tinyint(1) NOT NULL DEFAULT '1',
+  `disponible` tinyint(1) NOT NULL DEFAULT '1',
+  `destacado` tinyint(1) NOT NULL DEFAULT '0',
+  `orden` int NOT NULL DEFAULT '0',
+  `alergenos` json DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `productos_codigo_unique` (`codigo`),
+  KEY `productos_categoria_id_foreign` (`categoria_id`),
+  KEY `productos_proveedor_id_foreign` (`proveedor_id`),
+  KEY `productos_codigo_barras_index` (`codigo_barras`),
+  CONSTRAINT `productos_categoria_id_foreign` FOREIGN KEY (`categoria_id`) REFERENCES `categorias` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `productos_proveedor_id_foreign` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.productos: ~35 rows (aproximadamente)
+DELETE FROM `productos`;
+INSERT INTO `productos` (`id`, `categoria_id`, `proveedor_id`, `codigo`, `codigo_barras`, `nombre`, `descripcion`, `imagen`, `precio`, `precio_compra`, `iva`, `controla_stock`, `stock`, `stock_minimo`, `unidad_medida`, `enviar_cocina`, `disponible`, `destacado`, `orden`, `alergenos`, `created_at`, `updated_at`) VALUES
+	(1, 1, NULL, 'P1001', NULL, 'Ensalada Cesar', NULL, NULL, 8.50, 2.98, 10.00, 1, 2.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(2, 1, NULL, 'P1002', NULL, 'Croquetas caseras (6 ud)', NULL, NULL, 7.00, 2.45, 10.00, 1, 3.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(3, 1, NULL, 'P1003', NULL, 'Tabla de iberico', NULL, NULL, 14.50, 5.08, 10.00, 1, 0.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(4, 1, NULL, 'P1004', NULL, 'Gazpacho andaluz', NULL, NULL, 5.50, 1.93, 10.00, 1, 2.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:24'),
+	(5, 2, NULL, 'P1005', NULL, 'Entrecot a la parrilla', NULL, NULL, 18.50, 6.48, 10.00, 1, 111.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(6, 2, NULL, 'P1006', NULL, 'Solomillo al pimienta', NULL, NULL, 22.00, 7.70, 10.00, 1, 97.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(7, 2, NULL, 'P1007', NULL, 'Pollo asado con patatas', NULL, NULL, 12.00, 4.20, 10.00, 1, 56.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(8, 2, NULL, 'P1008', NULL, 'Costillas BBQ', NULL, NULL, 14.50, 5.08, 10.00, 1, 30.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(9, 3, NULL, 'P1009', NULL, 'Lubina al horno', NULL, NULL, 19.50, 6.83, 10.00, 1, 78.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(10, 3, NULL, 'P1010', NULL, 'Bacalao al pil pil', NULL, NULL, 18.00, 6.30, 10.00, 1, 18.00, 5.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(11, 3, NULL, 'P1011', NULL, 'Pulpo a la gallega', NULL, NULL, 16.50, 5.78, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(12, 4, NULL, 'P1012', NULL, 'Spaghetti carbonara', NULL, NULL, 10.50, 3.68, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(13, 4, NULL, 'P1013', NULL, 'Lasagna boloñesa', NULL, NULL, 11.00, 3.85, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(14, 4, NULL, 'P1014', NULL, 'Penne al pesto', NULL, NULL, 9.50, 3.33, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(15, 5, NULL, 'P1015', NULL, 'Pizza Margarita', NULL, NULL, 9.00, 3.15, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(16, 5, NULL, 'P1016', NULL, 'Pizza Cuatro Quesos', NULL, NULL, 11.50, 4.03, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(17, 5, NULL, 'P1017', NULL, 'Pizza Barbacoa', NULL, NULL, 12.00, 4.20, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(18, 6, NULL, 'P1018', NULL, 'Tarta de queso', NULL, NULL, 5.50, 1.93, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(19, 6, NULL, 'P1019', NULL, 'Tiramisu', NULL, NULL, 6.00, 2.10, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(20, 6, NULL, 'P1020', NULL, 'Flan casero', NULL, NULL, 4.50, 1.58, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(21, 6, NULL, 'P1021', NULL, 'Helado (3 bolas)', NULL, NULL, 5.00, 1.75, 10.00, 0, 0.00, 0.00, 'ud', 1, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(22, 7, NULL, 'P1022', NULL, 'Coca Cola', NULL, NULL, 2.50, 0.88, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(23, 7, NULL, 'P1023', NULL, 'Coca Cola Zero', NULL, NULL, 2.50, 0.88, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(24, 7, NULL, 'P1024', NULL, 'Fanta Naranja', NULL, NULL, 2.50, 0.88, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(25, 7, NULL, 'P1025', NULL, 'Agua mineral', NULL, NULL, 1.80, 0.63, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(26, 8, NULL, 'P1026', NULL, 'Cana Estrella', NULL, NULL, 2.20, 0.77, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(27, 8, NULL, 'P1027', NULL, 'Cerveza 1/3', NULL, NULL, 3.00, 1.05, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(28, 8, NULL, 'P1028', NULL, 'Cerveza sin alcohol', NULL, NULL, 2.50, 0.88, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(29, 9, NULL, 'P1029', NULL, 'Copa vino tinto', NULL, NULL, 3.50, 1.23, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(30, 9, NULL, 'P1030', NULL, 'Copa vino blanco', NULL, NULL, 3.50, 1.23, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(31, 9, NULL, 'P1031', NULL, 'Botella Rioja Crianza', NULL, NULL, 18.00, 6.30, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(32, 10, NULL, 'P1032', NULL, 'Cafe solo', NULL, NULL, 1.40, 0.49, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(33, 10, NULL, 'P1033', NULL, 'Cafe con leche', NULL, NULL, 1.60, 0.56, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(34, 10, NULL, 'P1034', NULL, 'Cortado', NULL, NULL, 1.50, 0.53, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(35, 10, NULL, 'P1035', NULL, 'Te', NULL, NULL, 1.80, 0.63, 10.00, 0, 0.00, 0.00, 'ud', 0, 1, 0, 0, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23');
+
+-- Volcando estructura para tabla tpv_hosteleria.proveedores
+CREATE TABLE IF NOT EXISTS `proveedores` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `razon_social` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `nif_cif` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `contacto` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `telefono` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direccion` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `notas` text COLLATE utf8mb4_unicode_ci,
+  `activo` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.proveedores: ~10 rows (aproximadamente)
+DELETE FROM `proveedores`;
+INSERT INTO `proveedores` (`id`, `nombre`, `razon_social`, `nif_cif`, `contacto`, `telefono`, `email`, `direccion`, `notas`, `activo`, `created_at`, `updated_at`) VALUES
+	(1, 'Distribuciones Carnicas SA', 'Distribuciones Carnicas SA S.L.', 'B11111111', 'Juan Garcia', '910111111', 'proveedor1@ejemplo.es', 'Poligono Industrial 1, Nave 2', 'Proveedor demo numero 1', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(2, 'Pescados del Mar SL', 'Pescados del Mar SL S.L.', 'B22222222', 'Maria Lopez', '910222222', 'proveedor2@ejemplo.es', 'Poligono Industrial 2, Nave 18', 'Proveedor demo numero 2', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(3, 'Bodegas Vintage', 'Bodegas Vintage S.L.', 'B33333333', 'Pedro Sanchez', '910333333', 'proveedor3@ejemplo.es', 'Poligono Industrial 3, Nave 13', 'Proveedor demo numero 3', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(4, 'Frutas y Verduras Frescas', 'Frutas y Verduras Frescas S.L.', 'B44444444', 'Ana Martinez', '910444444', 'proveedor4@ejemplo.es', 'Poligono Industrial 4, Nave 22', 'Proveedor demo numero 4', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(5, 'Lacteos La Vaca SL', 'Lacteos La Vaca SL S.L.', 'B55555555', 'Luis Rodriguez', '910555555', 'proveedor5@ejemplo.es', 'Poligono Industrial 5, Nave 20', 'Proveedor demo numero 5', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(6, 'Bebidas Coca y Co', 'Bebidas Coca y Co S.L.', 'B66666666', 'Sofia Ruiz', '910666666', 'proveedor6@ejemplo.es', 'Poligono Industrial 6, Nave 11', 'Proveedor demo numero 6', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(7, 'Panaderia El Horno', 'Panaderia El Horno S.L.', 'B77777777', 'Carlos Diaz', '910777777', 'proveedor7@ejemplo.es', 'Poligono Industrial 7, Nave 21', 'Proveedor demo numero 7', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(8, 'Aceites Premium', 'Aceites Premium S.L.', 'B88888888', 'Elena Moreno', '910888888', 'proveedor8@ejemplo.es', 'Poligono Industrial 8, Nave 3', 'Proveedor demo numero 8', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(9, 'Cafe Gourmet Imports', 'Cafe Gourmet Imports S.L.', 'B99999999', 'Miguel Torres', '910999999', 'proveedor9@ejemplo.es', 'Poligono Industrial 9, Nave 28', 'Proveedor demo numero 9', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36'),
+	(10, 'Helados Artesanos', 'Helados Artesanos S.L.', 'B10101010', 'Laura Vidal', '911010101', 'proveedor10@ejemplo.es', 'Poligono Industrial 10, Nave 22', 'Proveedor demo numero 10', 1, '2026-05-31 18:21:23', '2026-05-31 18:21:36');
+
+-- Volcando estructura para tabla tpv_hosteleria.reservas
+CREATE TABLE IF NOT EXISTS `reservas` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `mesa_id` bigint unsigned DEFAULT NULL,
+  `cliente_id` bigint unsigned DEFAULT NULL,
+  `nombre_cliente` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telefono` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fecha_hora` datetime NOT NULL,
+  `num_personas` tinyint unsigned NOT NULL DEFAULT '2',
+  `estado` enum('pendiente','confirmada','sentada','cancelada','no_show') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pendiente',
+  `observaciones` text COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `reservas_mesa_id_foreign` (`mesa_id`),
+  KEY `reservas_cliente_id_foreign` (`cliente_id`),
+  CONSTRAINT `reservas_cliente_id_foreign` FOREIGN KEY (`cliente_id`) REFERENCES `clientes` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `reservas_mesa_id_foreign` FOREIGN KEY (`mesa_id`) REFERENCES `mesas` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.reservas: ~10 rows (aproximadamente)
+DELETE FROM `reservas`;
+INSERT INTO `reservas` (`id`, `mesa_id`, `cliente_id`, `nombre_cliente`, `telefono`, `fecha_hora`, `num_personas`, `estado`, `observaciones`, `created_at`, `updated_at`) VALUES
+	(1, 3, 10, 'Ana Garcia', '600123450', '2026-06-09 22:45:00', 2, 'confirmada', 'Cumpleanos', '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(2, 7, 7, 'Pedro Lopez', '600123451', '2026-06-11 13:45:00', 8, 'confirmada', 'Aniversario', '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(3, 6, NULL, 'Luis Martinez', '600123452', '2026-06-07 18:30:00', 3, 'confirmada', 'Cena empresa', '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(4, 19, 8, 'Maria Sanchez', '600123453', '2026-06-04 20:15:00', 2, 'pendiente', NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(5, 16, 6, 'Jose Rodriguez', '600123454', '2026-06-05 18:00:00', 6, 'pendiente', 'Comida familiar', '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(6, 17, 3, 'Carmen Fernandez', '600123455', '2026-05-30 15:00:00', 8, 'sentada', 'Reservado por web', '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(7, 19, 5, 'Antonio Diaz', '600123456', '2026-06-14 14:15:00', 2, 'confirmada', NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(8, 3, 9, 'Isabel Ruiz', '600123457', '2026-06-05 14:45:00', 2, 'confirmada', 'Sin gluten', '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(9, 19, 6, 'Manuel Moreno', '600123458', '2026-05-30 15:00:00', 2, 'sentada', NULL, '2026-05-31 18:21:38', '2026-05-31 18:21:38'),
+	(10, 18, 9, 'Sofia Vidal', '600123459', '2026-06-14 13:00:00', 7, 'confirmada', 'Alergia a frutos secos', '2026-05-31 18:21:38', '2026-05-31 18:21:38');
+
+-- Volcando estructura para tabla tpv_hosteleria.salones
+CREATE TABLE IF NOT EXISTS `salones` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descripcion` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `color` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#3582ff',
+  `orden` int NOT NULL DEFAULT '0',
+  `activo` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.salones: ~4 rows (aproximadamente)
+DELETE FROM `salones`;
+INSERT INTO `salones` (`id`, `nombre`, `descripcion`, `color`, `orden`, `activo`, `created_at`, `updated_at`) VALUES
+	(1, 'Sala Principal', NULL, '#3582ff', 1, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(2, 'Terraza', NULL, '#10b981', 2, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(3, 'Barra', NULL, '#f59e0b', 3, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(4, 'Reservado', NULL, '#8b5cf6', 4, 1, '2026-05-31 18:21:23', '2026-05-31 18:21:23');
+
+-- Volcando estructura para tabla tpv_hosteleria.sessions
+CREATE TABLE IF NOT EXISTS `sessions` (
+  `id` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` bigint unsigned DEFAULT NULL,
+  `ip_address` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_agent` text COLLATE utf8mb4_unicode_ci,
+  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `last_activity` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `sessions_user_id_index` (`user_id`),
+  KEY `sessions_last_activity_index` (`last_activity`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.sessions: ~0 rows (aproximadamente)
+DELETE FROM `sessions`;
+
+-- Volcando estructura para tabla tpv_hosteleria.users
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `password` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `rol` enum('admin','gerente','cajero','camarero','cocina') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'camarero',
+  `pin` varchar(8) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT '1',
+  `avatar` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_unique` (`email`),
+  KEY `users_pin_index` (`pin`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tpv_hosteleria.users: ~5 rows (aproximadamente)
+DELETE FROM `users`;
+INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `rol`, `pin`, `activo`, `avatar`, `remember_token`, `created_at`, `updated_at`) VALUES
+	(1, 'Administrador', 'admin@tpv.local', NULL, '$2y$12$i.fsW8iw0NNCrusOicVNGuwKP6ebMZgPyuBl3tegaW11Wn3zI/SBa', 'admin', '1234', 1, NULL, NULL, '2026-05-31 18:21:22', '2026-05-31 18:21:22'),
+	(2, 'Gerente Demo', 'gerente@tpv.local', NULL, '$2y$12$.RX/LHMKUdVBqzW6pCyQBetzBDkJquHkVGdq/0dpkYJyFNIPrwJ5W', 'gerente', '2222', 1, NULL, NULL, '2026-05-31 18:21:22', '2026-05-31 18:21:22'),
+	(3, 'Cajero Demo', 'cajero@tpv.local', NULL, '$2y$12$QA/Uw1fwtTgSzOsg/V/prOnSG1KGABl8SjDZEZb5laENYZp8kOQbC', 'cajero', '3333', 1, NULL, NULL, '2026-05-31 18:21:22', '2026-05-31 18:21:22'),
+	(4, 'Camarero Demo', 'camarero@tpv.local', NULL, '$2y$12$PBpT8Sl3XFCh8swBel5Ob.mSSfqxOvdEB2nqgXu0nYrn2Z3TlZyfC', 'camarero', '4444', 1, NULL, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23'),
+	(5, 'Cocina Demo', 'cocina@tpv.local', NULL, '$2y$12$gl7Mrb/r3nfxD.UcpA1lqefIGgdatIZuUljIx29yyDCL/JtrnT9nS', 'cocina', '5555', 1, NULL, NULL, '2026-05-31 18:21:23', '2026-05-31 18:21:23');
+
+/*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;

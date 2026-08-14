@@ -1,0 +1,4 @@
+Credenciales del Sistema
+
+usuario: admin@tpv.local
+contraseña: admin123
